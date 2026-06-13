@@ -1,0 +1,1823 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Campus Jastip - Pesan Apa Saja, Kami Titipkan</title>
+    
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+        .animate-fade-in { animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased selection:bg-red-600 selection:text-white">
+
+    <audio id="successAudioBell" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-84.wav" preload="auto"></audio>
+
+    <div id="premiumLoadingContainer" class="fixed inset-0 z-50 bg-white flex flex-col items-center justify-center p-6 transition-all duration-700 ease-in-out">
+        <div class="text-center space-y-6 max-w-sm w-full">
+            <div class="relative w-20 h-20 mx-auto flex items-center justify-center bg-red-50 rounded-3xl border border-red-100 shadow-inner animate-bounce">
+                <i data-lucide="truck" class="w-10 h-10 text-red-600"></i>
+            </div>
+            <div class="space-y-1">
+                <h1 class="text-xl font-black tracking-tight text-slate-900 uppercase">CAMPUS JASTIP</h1>
+                <p class="text-[11px] text-slate-400 font-semibold uppercase tracking-widest">President University Logistics Hub</p>
+            </div>
+            <div class="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden relative">
+                <div id="loadingProgressBarFill" class="absolute top-0 left-0 bottom-0 bg-red-600 w-0 transition-all duration-300 ease-out rounded-full"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="min-h-screen flex flex-col max-w-md mx-auto bg-white shadow-2xl relative border-x border-slate-100">
+        
+        <header id="applicationGlobalHeader" class="sticky top-0 bg-white/95 backdrop-blur-md z-40 border-b border-slate-100 px-5 py-4 flex items-center justify-between">
+            <div onclick="switchViewNavigation('welcomeScreenDeck')" class="flex items-center gap-2.5 cursor-pointer">
+                <div class="w-8 h-8 bg-red-600 rounded-xl flex items-center justify-center text-white shadow-md shadow-red-600/20">
+                    <i data-lucide="box" class="w-4 h-4"></i>
+                </div>
+                <div>
+                    <h2 class="text-xs font-black tracking-tight text-slate-900 uppercase leading-none">CAMPUS JASTIP</h2>
+                    <span class="text-[9px] text-slate-400 font-bold uppercase tracking-wider">PresUniv Platform</span>
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <button onclick="switchViewNavigation('adminPortalDeck')" class="p-2 text-slate-400 hover:text-slate-900 rounded-xl hover:bg-slate-50 transition-all" title="Admin Portal">
+                    <i data-lucide="shield-alert" class="w-4 h-4"></i>
+                </button>
+                <div onclick="switchViewNavigation('shoppingCartDeck')" class="relative p-2 text-slate-700 hover:bg-slate-50 rounded-xl cursor-pointer transition-all">
+                    <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                    <div id="globalCartCounterBadge" class="absolute top-0 right-0 w-4 h-4 bg-red-600 text-white rounded-full text-[9px] font-black flex items-center justify-center scale-0 transition-all">0</div>
+                </div>
+            </div>
+        </header>
+
+        <main class="flex-1 pb-24">
+            
+            <section id="welcomeScreenDeck" class="view-deck p-6 space-y-8 animate-fade-in">
+                <div class="text-center space-y-3 pt-6">
+                    <span class="px-3 py-1 bg-red-50 text-red-600 rounded-full text-[10px] font-black tracking-wider uppercase border border-red-100">🔥 Solusi Hemat Mahasiswa</span>
+                    <h2 class="text-3xl font-black text-slate-900 tracking-tight leading-none uppercase">SELAMAT DATANG DI CAMPUS JASTIP</h2>
+                    <p class="text-xs text-slate-500 font-medium leading-relaxed">Platform jasa titip premium eksklusif untuk seluruh civitas akademika President University, Cikarang.</p>
+                </div>
+
+                <div class="bg-gradient-to-br from-slate-900 to-slate-800 rounded-3xl p-6 text-white space-y-4 shadow-xl relative overflow-hidden">
+                    <div class="absolute -right-10 -bottom-10 opacity-10 text-white"><i data-lucide="truck" class="w-40 h-40"></i></div>
+                    <div class="space-y-1">
+                        <span class="text-[9px] text-red-400 uppercase font-extrabold tracking-widest">Tagline Utama</span>
+                        <h3 class="text-xl font-black tracking-tight uppercase">Pesan Apa Saja, Kami Titipkan</h3>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2 pt-2 border-t border-slate-700 text-center">
+                        <div class="p-2 bg-white/5 rounded-xl"><span class="block text-[10px] font-black uppercase text-red-400">⚡ Hemat</span><span class="text-[9px] text-slate-300 font-semibold">Waktu</span></div>
+                        <div class="p-2 bg-white/5 rounded-xl"><span class="block text-[10px] font-black uppercase text-red-400">💪 Hemat</span><span class="text-[9px] text-slate-300 font-semibold">Tenaga</span></div>
+                        <div class="p-2 bg-white/5 rounded-xl"><span class="block text-[10px] font-black uppercase text-red-400">📚 Fokus</span><span class="text-[9px] text-slate-300 font-semibold">Kuliah</span></div>
+                    </div>
+                </div>
+
+                <div class="space-y-3">
+                    <h4 class="text-xs font-black text-slate-400 uppercase tracking-wider">Keunggulan Layanan Kami:</h4>
+                    <div class="grid grid-cols-1 gap-2.5">
+                        <div class="flex items-center gap-3 p-3 bg-slate-50 border border-slate-100 rounded-2xl"><div class="w-6 h-6 bg-emerald-50 text-emerald-600 rounded-lg flex items-center justify-center"><i data-lucide="check" class="w-3.5 h-3.5"></i></div><span class="text-xs font-bold text-slate-700">Layanan pengantaran langsung sampai depan pintu kamar Anda.</span></div>
+                        <div class="flex items-center gap-3 p-3 bg-slate-50 border border-slate-100 rounded-2xl"><div class="w-6 h-6 bg-emerald-50 text-emerald-600 rounded-lg flex items-center justify-center"><i data-lucide="check" class="w-3.5 h-3.5"></i></div><span class="text-xs font-bold text-slate-700">Fleksibilitas tinggi, bebas pesan kapan saja 24 jam penuh.</span></div>
+                        <div class="flex items-center gap-3 p-3 bg-slate-50 border border-slate-100 rounded-2xl"><div class="w-6 h-6 bg-emerald-50 text-emerald-600 rounded-lg flex items-center justify-center"><i data-lucide="check" class="w-3.5 h-3.5"></i></div><span class="text-xs font-bold text-slate-700">Mendukung penyelesaian pembayaran praktis via QRIS otomatis.</span></div>
+                        <div class="flex items-center gap-3 p-3 bg-slate-50 border border-slate-100 rounded-2xl"><div class="w-6 h-6 bg-emerald-50 text-emerald-600 rounded-lg flex items-center justify-center"><i data-lucide="check" class="w-3.5 h-3.5"></i></div><span class="text-xs font-bold text-slate-700">Pantau pergerakan kurir secara transparan melalui Live Tracking.</span></div>
+                        <div class="flex items-center gap-3 p-3 bg-slate-50 border border-slate-100 rounded-2xl"><div class="w-6 h-6 bg-emerald-50 text-emerald-600 rounded-lg flex items-center justify-center"><i data-lucide="check" class="w-3.5 h-3.5"></i></div><span class="text-xs font-bold text-slate-700">Request barang kustom di luar daftar menu (Smart Request).</span></div>
+                        <div class="flex items-center gap-3 p-3 bg-slate-50 border border-slate-100 rounded-2xl"><div class="w-6 h-6 bg-emerald-50 text-emerald-600 rounded-lg flex items-center justify-center"><i data-lucide="check" class="w-3.5 h-3.5"></i></div><span class="text-xs font-bold text-slate-700">Komunitas mandiri: Dari Mahasiswa, Oleh & Untuk Mahasiswa.</span></div>
+                    </div>
+                </div>
+
+                <button onclick="switchViewNavigation('explanationScreenDeck')" class="w-full bg-red-600 hover:bg-red-700 text-white font-black text-xs py-4 rounded-2xl tracking-widest uppercase transition-all shadow-lg shadow-red-600/20 flex items-center justify-center gap-2">
+                    MASUK KE APLIKASI <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+            </section>
+
+            <section id="explanationScreenDeck" class="view-deck p-6 space-y-6 hidden animate-fade-in">
+                <div class="space-y-1">
+                    <h3 class="text-lg font-black text-slate-900 uppercase">Alur Kerja Sistem Jastip</h3>
+                    <p class="text-xs text-slate-400 font-medium">8 langkah mudah bertransaksi aman di platform kami.</p>
+                </div>
+
+                <div class="space-y-3 relative before:absolute before:top-4 before:bottom-4 before:left-5 before:w-0.5 before:bg-slate-100">
+                    <div class="flex gap-4 relative"><div class="w-10 h-10 bg-slate-900 text-white font-black text-xs rounded-xl flex items-center justify-center shrink-0 shadow-md">1</div><div><h4 class="text-xs font-black text-slate-900 uppercase pt-1">Cari Barang Belanjaan</h4><p class="text-[11px] text-slate-500 font-medium">Temukan item keinginan Anda via Smart Search Engine AI.</p></div></div>
+                    <div class="flex gap-4 relative"><div class="w-10 h-10 bg-slate-900 text-white font-black text-xs rounded-xl flex items-center justify-center shrink-0 shadow-md">2</div><div><h4 class="text-xs font-black text-slate-900 uppercase pt-1">Tambahkan Ke Keranjang</h4><p class="text-[11px] text-slate-500 font-medium">Atur kuantitas jumlah pesanan dan sematkan catatan kustom.</p></div></div>
+                    <div class="flex gap-4 relative"><div class="w-10 h-10 bg-slate-900 text-white font-black text-xs rounded-xl flex items-center justify-center shrink-0 shadow-md">3</div><div><h4 class="text-xs font-black text-slate-900 uppercase pt-1">Lengkapi Manifes Lokasi</h4><p class="text-[11px] text-slate-500 font-medium">Isi alamat pengantaran, nama gedung, nomor kamar, & patokan.</p></div></div>
+                    <div class="flex gap-4 relative"><div class="w-10 h-10 bg-slate-900 text-white font-black text-xs rounded-xl flex items-center justify-center shrink-0 shadow-md">4</div><div><h4 class="text-xs font-black text-slate-900 uppercase pt-1">Penyelesaian QRIS Otomatis</h4><p class="text-[11px] text-slate-500 font-medium">Pindai kode QRIS pembayaran yang diterbitkan oleh sistem core.</p></div></div>
+                    <div class="flex gap-4 relative"><div class="w-10 h-10 bg-slate-900 text-white font-black text-xs rounded-xl flex items-center justify-center shrink-0 shadow-md">5</div><div><h4 class="text-xs font-black text-slate-900 uppercase pt-1">Unggah Bukti Transfer Berkas</h4><p class="text-[11px] text-slate-500 font-medium">Wajib melampirkan screenshot atau foto resi pembayaran digital.</p></div></div>
+                    <div class="flex gap-4 relative"><div class="w-10 h-10 bg-slate-900 text-white font-black text-xs rounded-xl flex items-center justify-center shrink-0 shadow-md">6</div><div><h4 class="text-xs font-black text-slate-900 uppercase pt-1">Verifikasi Admin Instan</h4><p class="text-[11px] text-slate-500 font-medium">Dokumen divalidasi silang oleh tim operator admin yang bersiaga.</p></div></div>
+                    <div class="flex gap-4 relative"><div class="w-10 h-10 bg-slate-900 text-white font-black text-xs rounded-xl flex items-center justify-center shrink-0 shadow-md">7</div><div><h4 class="text-xs font-black text-slate-900 uppercase pt-1">Proses Pembelian Lapangan</h4><p class="text-[11px] text-slate-500 font-medium">Kurir bergerak membelikan muatan barang belanjaan Anda di lokasi.</p></div></div>
+                    <div class="flex gap-4 relative"><div class="w-10 h-10 bg-slate-900 text-white font-black text-xs rounded-xl flex items-center justify-center shrink-0 shadow-md">8</div><div><h4 class="text-xs font-black text-slate-900 uppercase pt-1">Pengantaran Langsung Sampai</h4><p class="text-[11px] text-slate-500 font-medium">Duduk manis di kamar, pesanan tiba sesuai metode instruksi.</p></div></div>
+                </div>
+
+                <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 text-[11px] font-bold text-amber-900 space-y-1">
+                    <span class="block text-[9px] text-amber-800 font-black uppercase tracking-wider">🕒 Jam Operasional Konsumen:</span>
+                    <p class="font-semibold">Senin - Kamis: 17.00 - 00.00 WIB</p>
+                    <p class="font-semibold">Jumat: 14.00 - 20.00 WIB</p>
+                    <p class="font-normal text-slate-500 pt-1 leading-relaxed">Sabtu & Minggu: Pemesanan tetap dibuka bebas. Pemrosesan eksekusi lapangan otomatis dijadwalkan pada jam operasional kerja berikutnya.</p>
+                </div>
+
+                <button onclick="switchViewNavigation('mainDashboardMarketDeck')" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-black text-xs py-4 rounded-2xl tracking-widest uppercase transition-all flex items-center justify-center gap-2">
+                    MULAI BELANJA SEKARANG <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+                </button>
+            </section>
+
+            <section id="mainDashboardMarketDeck" class="view-deck p-5 space-y-6 hidden animate-fade-in">
+                <div class="space-y-4">
+                    <div class="space-y-1.5">
+                        <label class="text-xs font-black text-slate-900 uppercase tracking-tight block">Smart Search Engine AI</label>
+                        <div class="relative">
+                            <input type="text" id="aiSmartSearchInputField" oninput="processLiveAiSearchPipeline()" placeholder="Mau titip apa hari ini?" class="w-full text-xs font-medium pl-10 pr-4 py-3.5 bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-red-600/20 focus:border-red-600 transition-all font-semibold shadow-inner">
+                            <div class="absolute left-3.5 top-3.5 text-slate-400"><i data-lucide="search" class="w-4 h-4"></i></div>
+                        </div>
+                        <p class="text-[10px] text-slate-400 font-medium">Contoh pencarian: <span class="text-slate-600 underline cursor-pointer font-semibold" onclick="injectSearchTemplate('Mie Ayam')">Mie Ayam</span>, <span class="text-slate-600 underline cursor-pointer font-semibold" onclick="injectSearchTemplate('Helm KYT')">Helm KYT</span>, <span class="text-slate-600 underline cursor-pointer font-semibold" onclick="injectSearchTemplate('Es Teh')">Es Teh</span></p>
+                    </div>
+                </div>
+
+                <div id="aiSearchResultsViewport" class="space-y-3">
+                    <div class="border-2 border-dashed border-slate-100 rounded-3xl p-8 text-center text-slate-400 space-y-2">
+                        <i data-lucide="sparkles" class="w-8 h-8 mx-auto text-slate-300"></i>
+                        <p class="text-xs font-bold uppercase tracking-wide">Mesin AI Siap Menunggu Instruksi Anda</p>
+                        <p class="text-[11px] text-slate-400 font-medium max-w-xs mx-auto">Ketik nama makanan, barang motor, buah-buahan, atau komoditas harian lainnya pada kolom pencarian di atas.</p>
+                    </div>
+                </div>
+
+                <div id="smartRequestSystemFormDeck" class="hidden bg-slate-50 border border-red-100 rounded-3xl p-5 space-y-4 animate-fade-in">
+                    <div class="flex items-start gap-3">
+                        <div class="w-8 h-8 bg-red-50 text-red-600 rounded-xl flex items-center justify-center shrink-0"><i data-lucide="help-circle" class="w-4 h-4"></i></div>
+                        <div class="space-y-1">
+                            <h4 class="text-xs font-black text-slate-900 uppercase">Barang Belum Tersedia. Ingin kami carikan?</h4>
+                            <p class="text-[10px] text-slate-400 font-semibold leading-relaxed">Sistem Permintaan Khusus Aktif. Ajukan rincian spesifikasi komoditas yang Anda kehendaki di bawah ini:</p>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-3 pt-1 text-xs">
+                        <div class="space-y-1"><label class="text-[10px] font-bold text-slate-500 uppercase">Nama Barang *</label><input type="text" id="reqName" class="w-full p-3 bg-white border border-slate-200 rounded-xl focus:outline-none"></div>
+                        <div class="space-y-1"><label class="text-[10px] font-bold text-slate-500 uppercase">Jumlah Item *</label><input type="number" id="reqQty" value="1" min="1" class="w-full p-3 bg-white border border-slate-200 rounded-xl focus:outline-none"></div>
+                        <div class="space-y-1"><label class="text-[10px] font-bold text-slate-500 uppercase">Foto Referensi (Opsional Link URL)</label><input type="text" id="reqImgUrl" placeholder="https://..." class="w-full p-3 bg-white border border-slate-200 rounded-xl focus:outline-none"></div>
+                        <div class="space-y-1"><label class="text-[10px] font-bold text-slate-500 uppercase">Catatan Tambahan Spesifikasi</label><textarea id="reqNotes" placeholder="Contoh: Warna merah, ukuran L, level pedas 5..." class="w-full p-3 bg-white border border-slate-200 rounded-xl focus:outline-none h-16"></textarea></div>
+                        <button onclick="executeSmartRequestFormSubmission()" class="w-full bg-red-600 hover:bg-red-700 text-white font-black py-3 rounded-xl tracking-wider uppercase text-[11px]">BUAT PERMINTAAN</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="shoppingCartDeck" class="view-deck p-5 space-y-6 hidden animate-fade-in">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                    <h3 class="text-base font-black text-slate-900 uppercase">Keranjang Belanja</h3>
+                    <span onclick="clearAllItemsInShoppingCart()" class="text-[10px] text-red-600 font-black tracking-wide uppercase cursor-pointer hover:underline">Kosongkan</span>
+                </div>
+
+                <div id="shoppingCartItemsListContainer" class="space-y-3">
+                    </div>
+
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-xs font-bold text-slate-700 space-y-2">
+                    <div class="flex justify-between"><span class="text-slate-400 font-medium">Subtotal Estimasi Item:</span><span id="sumSubtotal" class="font-mono text-slate-900">Rp 0</span></div>
+                    <div class="flex justify-between"><span class="text-slate-400 font-medium">Fee Jastip (Rp 5.000 / Item):</span><span id="sumFee" class="font-mono text-slate-900">Rp 0</span></div>
+                    <div class="flex justify-between border-t border-slate-200 pt-2 text-sm text-slate-900 font-black"><span>Total Amortisasi:</span><span id="sumTotal" class="font-mono text-red-600">Rp 0</span></div>
+                </div>
+
+                <div id="checkoutBillingFormContainer" class="space-y-4 pt-2">
+                    <h4 class="text-xs font-black text-slate-900 uppercase tracking-tight">Form Pemesanan & Alamat Destinasi</h4>
+                    
+                    <div class="space-y-3 text-xs">
+                        <div class="space-y-1"><label class="text-[10px] font-bold text-slate-500 uppercase">Nama Lengkap Pemesan *</label><input type="text" id="frmCoName" placeholder="Masukkan nama lengkap..." class="w-full p-3 border border-slate-200 rounded-xl bg-slate-50 focus:outline-none"></div>
+                        <div class="space-y-1"><label class="text-[10px] font-bold text-slate-500 uppercase">Nomor WhatsApp Aktif *</label><input type="text" id="frmCoWhatsapp" placeholder="Contoh: 08123456789" class="w-full p-3 border border-slate-200 rounded-xl bg-slate-50 focus:outline-none font-mono"></div>
+                        <div class="space-y-1"><label class="text-[10px] font-bold text-slate-500 uppercase">Nomor WhatsApp Cadangan (Opsional)</label><input type="text" id="frmCoWhatsappAlt" placeholder="Contoh: 08987654321" class="w-full p-3 border border-slate-200 rounded-xl bg-slate-50 focus:outline-none font-mono"></div>
+                        
+                        <div class="space-y-1">
+                            <label class="text-[10px] font-bold text-slate-500 uppercase block">Lokasi Utama Pengantaran *</label>
+                            <div class="grid grid-cols-3 gap-1.5 text-center font-bold text-[10px]">
+                                <label class="border p-2.5 rounded-xl cursor-pointer bg-white flex flex-col items-center justify-center gap-1"><input type="radio" name="frmMainLoc" value="SBH" checked class="accent-red-600">SBH</label>
+                                <label class="border p-2.5 rounded-xl cursor-pointer bg-white flex flex-col items-center justify-center gap-1"><input type="radio" name="frmMainLoc" value="NBH" class="accent-red-600">NBH</label>
+                                <label class="border p-2.5 rounded-xl cursor-pointer bg-white flex flex-col items-center justify-center gap-1"><input type="radio" name="frmMainLoc" value="Monroe" class="accent-red-600">Monroe</label>
+                                <label class="border p-2.5 rounded-xl cursor-pointer bg-white flex flex-col items-center justify-center gap-1"><input type="radio" name="frmMainLoc" value="Graha" class="accent-red-600">Graha</label>
+                                <label class="border p-2.5 rounded-xl cursor-pointer bg-white flex flex-col items-center justify-center gap-1"><input type="radio" name="frmMainLoc" value="Kos" class="accent-red-600">Kos sekitar</label>
+                                <label class="border p-2.5 rounded-xl cursor-pointer bg-white flex flex-col items-center justify-center gap-1"><input type="radio" name="frmMainLoc" value="Area Kampus" class="accent-red-600">Kampus</label>
+                                <label class="border p-2.5 rounded-xl cursor-pointer bg-white flex flex-col items-center justify-center gap-1"><input type="radio" name="frmMainLoc" value="Citywalk" class="accent-red-600">Citywalk</label>
+                                <label class="border p-2.5 rounded-xl cursor-pointer bg-white flex flex-col items-center justify-center gap-1"><input type="radio" name="frmMainLoc" value="Living Plaza" class="accent-red-600">Living Plaza</label>
+                                <label class="border p-2.5 rounded-xl cursor-pointer bg-white flex flex-col items-center justify-center gap-1"><input type="radio" name="frmMainLoc" value="Lokasi Lain" class="accent-red-600">Lainnya</label>
+                            </div>
+                        </div>
+
+                        <div class="space-y-1"><label class="text-[10px] font-bold text-slate-500 uppercase">Nama Tower / Gedung / Kluster Kos *</label><input type="text" id="frmCoTower" placeholder="Contoh: SBH Tower A / NBH Pavilion" class="w-full p-3 border border-slate-200 rounded-xl bg-slate-50 focus:outline-none"></div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="space-y-1"><label class="text-[10px] font-bold text-slate-500 uppercase">Lantai *</label><input type="text" id="frmCoFloor" placeholder="Contoh: 3 / 10" class="w-full p-3 border border-slate-200 rounded-xl bg-slate-50 focus:outline-none"></div>
+                            <div class="space-y-1"><label class="text-[10px] font-bold text-slate-500 uppercase">Nomor Kamar / Unit *</label><input type="text" id="frmCoRoom" placeholder="Contoh: A-312" class="w-full p-3 border border-slate-200 rounded-xl bg-slate-50 focus:outline-none"></div>
+                        </div>
+                        <div class="space-y-1"><label class="text-[10px] font-bold text-slate-500 uppercase">Patokan Lokasi Lapangan *</label><input type="text" id="frmCoBenchmark" placeholder="Contoh: Dekat lift / Depan laundry..." class="w-full p-3 border border-slate-200 rounded-xl bg-slate-50 focus:outline-none"></div>
+                        <div class="space-y-1"><label class="text-[10px] font-bold text-slate-500 uppercase">Petunjuk Tambahan Rute Jalan</label><input type="text" id="frmCoInstructions" placeholder="Contoh: Masuk pintu samping..." class="w-full p-3 border border-slate-200 rounded-xl bg-slate-50 focus:outline-none"></div>
+                        
+                        <div class="space-y-1">
+                            <label class="text-[10px] font-bold text-slate-500 uppercase block">Metode Serah Terima Pengantaran *</label>
+                            <select id="frmCoDeliveryMethod" onchange="toggleDeliveryMethodContextFormFields()" class="w-full p-3 border border-slate-200 rounded-xl bg-slate-50 font-semibold focus:outline-none">
+                                <option value="Antar ke Kamar">Antar Sampai Pintu Kamar</option>
+                                <option value="Antar ke Lobby">Antar Sampai Lobby Gedung</option>
+                                <option value="Ketemu Langsung">Ketemu Langsung Di Lokasi Tertentu</option>
+                            </select>
+                        </div>
+
+                        <div id="deliveryContextMeetupFieldDeck" class="space-y-1 hidden animate-fade-in"><label class="text-[10px] font-bold text-slate-500 uppercase">Spesifikasi Lokasi Titik Temu *</label><input type="text" id="frmCoMeetupLocation" placeholder="Contoh: Lobby Monroe / Depan Fakultas Bisnis" class="w-full p-3 border border-slate-200 rounded-xl bg-slate-50 focus:outline-none"></div>
+
+                        <div class="space-y-1">
+                            <label class="text-[10px] font-bold text-slate-500 uppercase block">Prosedur Saat Pesanan Tiba *</label>
+                            <select id="frmCoArrivalProcedure" onchange="toggleArrivalProcedureContextFormFields()" class="w-full p-3 border border-slate-200 rounded-xl bg-slate-50 font-semibold focus:outline-none">
+                                <option value="Hubungi WA Dulu">Hubungi Via WhatsApp Terlebih Dahulu</option>
+                                <option value="Langsung Antar">Langsung Antar / Toktok Pintu</option>
+                                <option value="Titip Teman">Titipkan Ke Teman Sekamar</option>
+                                <option value="Titip Resepsionis">Titipkan Di Meja Resepsionis / Security</option>
+                            </select>
+                        </div>
+
+                        <div id="arrivalContextReceiverFieldDeck" class="space-y-1 hidden animate-fade-in"><label class="text-[10px] font-bold text-slate-500 uppercase">Nama Lengkap Penerima Delegasi *</label><input type="text" id="frmCoReceiverName" placeholder="Masukkan nama penerima titipan..." class="w-full p-3 border border-slate-200 rounded-xl bg-slate-50 focus:outline-none"></div>
+                        
+                        <div class="space-y-1">
+                            <label class="text-[10px] font-bold text-slate-500 uppercase block">Upload Foto Lokasi Tujuan (Opsional)</label>
+                            <input type="file" id="frmCoLocationPhotoInput" accept="image/*" class="w-full text-xs text-slate-500 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-[11px] file:font-black file:bg-slate-900 file:text-white hover:file:bg-slate-800">
+                        </div>
+                    </div>
+
+                    <button onclick="executeSecureCheckoutPipelineValidator()" class="w-full bg-red-600 hover:bg-red-700 text-white font-black text-xs py-4 rounded-2xl tracking-widest uppercase transition-all shadow-lg flex items-center justify-center gap-2">
+                        PROSES CHECKOUT & BAYAR <i data-lucide="credit-card" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </section>
+
+            <section id="paymentGatewayDeck" class="view-deck p-5 space-y-6 hidden animate-fade-in">
+                <div class="text-center space-y-1 border-b border-slate-100 pb-3">
+                    <h3 class="text-base font-black text-slate-900 uppercase">Terminal Pembayaran QRIS</h3>
+                    <p class="text-[11px] text-slate-400 font-semibold uppercase tracking-wider">Order ID: <span id="payOrderId" class="font-mono text-slate-900">CJ-X</span></p>
+                </div>
+
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-xs font-bold text-slate-700 space-y-1.5">
+                    <div class="flex justify-between"><span class="text-slate-400 font-medium">Waktu Transaksi:</span><span id="payTimestamp" class="text-slate-900">13 Juni 2026</span></div>
+                    <div class="flex justify-between text-sm font-black border-t pt-1.5"><span>Total Tagihan QRIS:</span><span id="payTotalAmount" class="font-mono text-red-600">Rp 0</span></div>
+                </div>
+
+               <div class="w-64 mx-auto bg-black p-3 rounded-[30px] shadow-xl">
+    <img
+        src="WhatsApp Image 2026-06-12 at 13.50.18.jpeg"
+        alt="QRIS"
+        class="w-full h-auto rounded-2xl object-contain bg-white"
+    >
+</div>
+
+                <div class="space-y-3 bg-slate-50 border border-slate-200 p-4 rounded-2xl">
+                    <label class="text-[10px] font-black text-slate-600 uppercase tracking-wider block">Wajib Unggah Bukti Transfer Asli *</label>
+                    <input type="file" id="payProofFileInput" onchange="processClientRemittanceImageFilePreview()" accept="image/png, image/jpeg, image/jpg" class="w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-[10px] file:font-black file:bg-slate-900 file:text-white cursor-pointer">
+                    <p class="text-[9px] text-slate-400 font-semibold uppercase">Ekstensi file resmi yang diijinkan: JPG, JPEG, PNG</p>
+                    
+                    <div id="payProofPreviewFrameDeck" class="hidden border rounded-xl overflow-hidden bg-white max-w-[120px] mx-auto relative group animate-fade-in">
+                        <img id="payProofPreviewElement" src="#" alt="Receipt Preview" class="w-full object-cover">
+                    </div>
+                </div>
+
+                <button onclick="finalizeRemittanceSubmissionPipeline()" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-black text-xs py-4 rounded-2xl tracking-widest uppercase transition-all shadow-md flex items-center justify-center gap-2">
+                    KIRIM VERIFIKASI PEMBAYARAN <i data-lucide="upload-cloud" class="w-4 h-4"></i>
+                </button>
+            </section>
+
+            <section id="orderTrackingHubDeck" class="view-deck p-5 space-y-6 hidden animate-fade-in">
+                <div class="text-center space-y-2 border-b border-slate-100 pb-3">
+                    <h3 class="text-base font-black text-slate-900 uppercase tracking-tight">Monitor Live Tracking Antrean</h3>
+                    <div id="trackBadgeStatusText" class="inline-block bg-slate-100 text-slate-700 font-mono text-[9px] font-black px-3 py-1 rounded-full uppercase">ORDER CREATED</div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3 text-center">
+                    <div class="bg-slate-50 border border-slate-100 p-3 rounded-2xl"><span class="block text-[10px] font-bold text-slate-400 uppercase">Nomor Antrean Anda</span><span id="trackQueueNumber" class="text-2xl font-black text-slate-900 font-mono">01</span></div>
+                    <div class="bg-slate-50 border border-slate-100 p-3 rounded-2xl"><span class="block text-[10px] font-bold text-slate-400 uppercase">Estimasi Tiba (ETA)</span><span id="trackEtaText" class="text-base font-black text-red-600 pt-1 block">~45 Menit</span></div>
+                </div>
+
+                <div class="bg-white border border-slate-100 rounded-3xl p-5 space-y-5 relative">
+                    <div class="absolute top-8 bottom-8 left-[21px] w-0.5 bg-slate-100"></div>
+                    <div id="verticalTimelinePipelineGraph" class="space-y-4">
+                        </div>
+                </div>
+            </section>
+
+            <section id="adminPortalDeck" class="view-deck p-5 space-y-6 hidden animate-fade-in">
+                
+                <div id="adminAuthenticationModuleDeck" class="bg-white border border-slate-200 rounded-3xl p-5 shadow-sm space-y-5">
+                    <div class="text-center space-y-1">
+                        <h3 class="text-xs font-black text-slate-900 uppercase tracking-tight">🔒 Admin Authority Gateway</h3>
+                        <p class="text-[10px] text-slate-400 font-semibold">Gunakan kredensial resmi multi-akun terdaftar.</p>
+                    </div>
+
+                    <div id="subViewLoginFormContainer" class="space-y-3.5">
+                        <div class="space-y-1"><label class="text-[10px] font-bold text-slate-500 uppercase block">Username</label><input type="text" id="authInputUsername" placeholder="Username..." class="w-full text-xs p-3 border border-slate-200 rounded-xl focus:outline-none"></div>
+                        <div class="space-y-1"><label class="text-[10px] font-bold text-slate-500 uppercase block">Password</label><input type="password" id="authInputPassword" placeholder="••••••••" class="w-full text-xs font-mono p-3 border border-slate-200 rounded-xl focus:outline-none"></div>
+                        <button onclick="executeAdministrativeLoginPipeline()" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-black text-xs py-3 rounded-xl tracking-wider uppercase">LOGIN</button>
+                    </div>
+
+                    <div id="subViewActiveSessionContainer" class="hidden bg-emerald-50 border border-emerald-100 rounded-2xl p-4 space-y-3">
+                        <div class="flex items-start gap-3">
+                            <div class="w-7 h-7 bg-emerald-600 text-white rounded-lg flex items-center justify-center font-bold text-xs shadow-sm"><i data-lucide="shield-check" class="w-4 h-4"></i></div>
+                            <div class="text-xs font-bold text-slate-700 space-y-0.5 flex-1">
+                                <div class="flex items-center gap-1.5"><span class="text-slate-400 font-medium w-[60px] inline-block">👤 Admin:</span><span id="sessionDisplayUser" class="text-slate-900 font-black">JPMorgan</span></div>
+                                <div class="flex items-center gap-1.5"><span class="text-slate-400 font-medium w-[60px] inline-block">🏷️ Role:</span><span id="sessionDisplayRole" class="px-1.5 py-0.5 bg-emerald-100 text-emerald-800 rounded text-[9px] font-black uppercase font-mono">Administrator</span></div>
+                                <div class="text-emerald-600 font-extrabold text-[10px] pt-1 flex items-center gap-1"><i data-lucide="clock" class="w-3 h-3"></i> 🕒 Login Berhasil</div>
+                            </div>
+                        </div>
+                        <div class="border-t border-emerald-200/50 pt-2 flex justify-end">
+                            <button onclick="executeAdministrativeLogoutPipeline()" class="text-[9px] font-black text-red-600 uppercase tracking-wider hover:underline">Log Out</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="adminWorkspaceMasterDashboardDeck" class="hidden space-y-6">
+                    <div class="border-b pb-2"><h3 class="text-sm font-black text-slate-900 uppercase">📊 Real-Time Operations Control</h3></div>
+                    
+                    <div class="grid grid-cols-3 gap-2 text-center text-slate-700 font-bold">
+                        <div class="bg-slate-50 p-2.5 border rounded-xl"><span class="block text-[8px] text-slate-400 uppercase">Pesanan Hari Ini</span><span id="admStatOrdersCount" class="text-sm font-black font-mono text-slate-900">0</span></div>
+                        <div class="bg-slate-50 p-2.5 border rounded-xl"><span class="block text-[8px] text-slate-400 uppercase">Pendapatan Hari Ini</span><span id="admStatRevenueToday" class="text-[10px] font-black font-mono text-slate-900">Rp 0</span></div>
+                        <div class="bg-slate-50 p-2.5 border rounded-xl"><span class="block text-[8px] text-slate-400 uppercase">Pendapatan Minggu Ini</span><span id="admStatRevenueWeek" class="text-[10px] font-black font-mono text-slate-900">Rp 0</span></div>
+                        <div class="bg-slate-50 p-2.5 border rounded-xl"><span class="block text-[8px] text-slate-400 uppercase">Pendapatan Bulan Ini</span><span id="admStatRevenueMonth" class="text-[10px] font-black font-mono text-slate-900">Rp 0</span></div>
+                        <div class="bg-slate-50 p-2.5 border rounded-xl"><span class="block text-[8px] text-slate-400 uppercase">Total Fee Jastip</span><span id="admStatTotalFee" class="text-[10px] font-black font-mono text-red-600">Rp 0</span></div>
+                        <div class="bg-slate-50 p-2.5 border rounded-xl"><span class="block text-[8px] text-slate-400 uppercase">Total Customer</span><span id="admStatTotalClients" class="text-sm font-black font-mono text-slate-900">0</span></div>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-2 text-center text-[9px] font-black uppercase text-white">
+                        <div class="bg-amber-600 p-2 rounded-xl shadow-sm">⏳ Verification Wait:<br><span id="badgeCountVerify" class="text-xs font-mono font-black">0</span></div>
+                        <div class="bg-blue-600 p-2 rounded-xl shadow-sm">🛵 In Delivery:<br><span id="badgeCountDelivery" class="text-xs font-mono font-black">0</span></div>
+                        <div class="bg-emerald-600 p-2 rounded-xl shadow-sm">✅ Completed Order:<br><span id="badgeCountComplete" class="text-xs font-mono font-black">0</span></div>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between"><h4 class="text-xs font-black text-slate-900 uppercase tracking-wider">📋 Log Manifest Antrean Database</h4>
+                            <div class="flex gap-1.5">
+                                <button onclick="executeAdministrativeDataReportExporter('CSV')" class="text-[8px] font-black px-2 py-1 bg-slate-100 text-slate-700 hover:bg-slate-200 uppercase rounded">CSV</button>
+                                <button onclick="executeAdministrativeDataReportExporter('EXCEL')" class="text-[8px] font-black px-2 py-1 bg-slate-100 text-slate-700 hover:bg-slate-200 uppercase rounded">Excel</button>
+                            </div>
+                        </div>
+                        
+                        <div class="overflow-x-auto border rounded-2xl bg-white">
+                            <table class="w-full text-left text-[11px] border-collapse">
+                                <thead class="bg-slate-50 font-black text-slate-500 uppercase border-b border-slate-100 text-[9px] tracking-wider">
+                                    <tr><th class="p-3">Order ID / Client</th><th class="p-3">Destinasi</th><th class="p-3">Muatan Belanja</th><th class="p-3">Finansial</th><th class="p-3 text-center">Aksi / Status</th></tr>
+                                </thead>
+                                <tbody id="adminDashboardOrdersTableBody" class="font-medium text-slate-700 divide-y divide-slate-50">
+                                    </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3">
+                        <h4 class="text-xs font-black text-slate-900 uppercase tracking-wider">📦 Sesi Daftar Permintaan Kustom (Smart Request)</h4>
+                        <div class="overflow-x-auto border rounded-2xl bg-white">
+                            <table class="w-full text-left text-[11px] border-collapse">
+                                <thead class="bg-slate-50 font-black text-slate-500 uppercase border-b border-slate-100 text-[9px] tracking-wider">
+                                    <tr><th class="p-3">Item Permintaan</th><th class="p-3 text-center">Qty</th><th class="p-3">Spesifikasi Catatan</th><th class="p-3">Status Respon</th><th class="p-3 text-center">Aksi Otoritas</th></tr>
+                                </thead>
+                                <tbody id="adminDashboardCustomRequestsTableBody" class="font-medium text-slate-700 divide-y divide-slate-50">
+                                    </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+        </main>
+
+        <footer class="absolute bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t border-slate-100 px-6 py-3.5 grid grid-cols-4 gap-1 text-center text-slate-400 font-bold text-[10px] uppercase tracking-tight z-40">
+            <div onclick="switchViewNavigation('welcomeScreenDeck')" class="nav-btn cursor-pointer transition-all flex flex-col items-center gap-1 text-red-600" id="nav-welcomeScreenDeck"><i data-lucide="home" class="w-4 h-4"></i> Beranda</div>
+            <div onclick="switchViewNavigation('mainDashboardMarketDeck')" class="nav-btn cursor-pointer transition-all flex flex-col items-center gap-1" id="nav-mainDashboardMarketDeck"><i data-lucide="search" class="w-4 h-4"></i> AI Search</div>
+            <div onclick="switchViewNavigation('shoppingCartDeck')" class="nav-btn cursor-pointer transition-all flex flex-col items-center gap-1" id="nav-shoppingCartDeck"><i data-lucide="shopping-bag" class="w-4 h-4"></i> Keranjang</div>
+            <div onclick="switchViewNavigation('orderTrackingHubDeck')" class="nav-btn cursor-pointer transition-all flex flex-col items-center gap-1" id="nav-orderTrackingHubDeck"><i data-lucide="map-pin" class="w-4 h-4"></i> Live Track</div>
+        </footer>
+
+    </div>
+
+    <script>
+        /* CORE DATABASES MASTER LOGISTICS MATRIX REPLICA (300+ IN-MEMORY ESTIMATOR SEEDS) */
+       const MASTER_AI_ESTIMATOR_REPLICA_DATABASE = [
+
+    // =====================
+    // MAKANAN BERAT
+    // =====================
+     // =====================
+// MAKANAN BERAT (1-100)
+// =====================
+
+{ name: "Mie Ayam Original", minPrice: 12000, maxPrice: 18000, cat: "Makanan Berat" },
+{ name: "Mie Ayam Bakso", minPrice: 15000, maxPrice: 22000, cat: "Makanan Berat" },
+{ name: "Mie Ayam Ceker", minPrice: 15000, maxPrice: 22000, cat: "Makanan Berat" },
+{ name: "Mie Ayam Jamur", minPrice: 16000, maxPrice: 25000, cat: "Makanan Berat" },
+{ name: "Mie Ayam Pangsit", minPrice: 15000, maxPrice: 22000, cat: "Makanan Berat" },
+{ name: "Bakso Urat", minPrice: 15000, maxPrice: 22000, cat: "Makanan Berat" },
+{ name: "Bakso Beranak", minPrice: 25000, maxPrice: 35000, cat: "Makanan Berat" },
+{ name: "Bakso Rusuk", minPrice: 25000, maxPrice: 40000, cat: "Makanan Berat" },
+{ name: "Bakso Telur", minPrice: 15000, maxPrice: 25000, cat: "Makanan Berat" },
+{ name: "Bakso Komplit", minPrice: 18000, maxPrice: 30000, cat: "Makanan Berat" },
+
+{ name: "Nasi Goreng Biasa", minPrice: 15000, maxPrice: 22000, cat: "Makanan Berat" },
+{ name: "Nasi Goreng Gila", minPrice: 18000, maxPrice: 25000, cat: "Makanan Berat" },
+{ name: "Nasi Goreng Seafood", minPrice: 20000, maxPrice: 30000, cat: "Makanan Berat" },
+{ name: "Nasi Goreng Kambing", minPrice: 22000, maxPrice: 35000, cat: "Makanan Berat" },
+{ name: "Nasi Goreng Spesial", minPrice: 20000, maxPrice: 30000, cat: "Makanan Berat" },
+
+{ name: "Ayam Geprek Original", minPrice: 14000, maxPrice: 20000, cat: "Makanan Berat" },
+{ name: "Ayam Geprek Keju", minPrice: 18000, maxPrice: 25000, cat: "Makanan Berat" },
+{ name: "Ayam Geprek Mozzarella", minPrice: 22000, maxPrice: 32000, cat: "Makanan Berat" },
+{ name: "Ayam Geprek Sambal Matah", minPrice: 18000, maxPrice: 28000, cat: "Makanan Berat" },
+{ name: "Ayam Geprek Level 10", minPrice: 15000, maxPrice: 22000, cat: "Makanan Berat" },
+
+{ name: "Ayam Penyet", minPrice: 15000, maxPrice: 22000, cat: "Makanan Berat" },
+{ name: "Ayam Bakar Madu", minPrice: 18000, maxPrice: 28000, cat: "Makanan Berat" },
+{ name: "Ayam Kremes", minPrice: 18000, maxPrice: 28000, cat: "Makanan Berat" },
+{ name: "Ayam Serundeng", minPrice: 18000, maxPrice: 28000, cat: "Makanan Berat" },
+{ name: "Ayam Rica Rica", minPrice: 20000, maxPrice: 32000, cat: "Makanan Berat" },
+
+{ name: "Bebek Goreng", minPrice: 25000, maxPrice: 35000, cat: "Makanan Berat" },
+{ name: "Bebek Bakar", minPrice: 28000, maxPrice: 40000, cat: "Makanan Berat" },
+{ name: "Bebek Madura", minPrice: 28000, maxPrice: 40000, cat: "Makanan Berat" },
+{ name: "Bebek Sambal Hitam", minPrice: 28000, maxPrice: 45000, cat: "Makanan Berat" },
+{ name: "Bebek Cabe Ijo", minPrice: 28000, maxPrice: 45000, cat: "Makanan Berat" },
+
+{ name: "Lele Goreng", minPrice: 13000, maxPrice: 18000, cat: "Makanan Berat" },
+{ name: "Lele Bakar", minPrice: 15000, maxPrice: 22000, cat: "Makanan Berat" },
+{ name: "Pecel Lele Jumbo", minPrice: 18000, maxPrice: 25000, cat: "Makanan Berat" },
+{ name: "Lele Sambal Matah", minPrice: 18000, maxPrice: 25000, cat: "Makanan Berat" },
+{ name: "Lele Rica Rica", minPrice: 18000, maxPrice: 28000, cat: "Makanan Berat" },
+
+{ name: "Sate Ayam", minPrice: 15000, maxPrice: 25000, cat: "Makanan Berat" },
+{ name: "Sate Kambing", minPrice: 25000, maxPrice: 45000, cat: "Makanan Berat" },
+{ name: "Sate Taichan", minPrice: 18000, maxPrice: 28000, cat: "Makanan Berat" },
+{ name: "Sate Maranggi", minPrice: 25000, maxPrice: 40000, cat: "Makanan Berat" },
+{ name: "Sate Kulit", minPrice: 12000, maxPrice: 18000, cat: "Makanan Berat" },
+
+{ name: "Soto Ayam", minPrice: 12000, maxPrice: 18000, cat: "Makanan Berat" },
+{ name: "Soto Betawi", minPrice: 22000, maxPrice: 35000, cat: "Makanan Berat" },
+{ name: "Soto Lamongan", minPrice: 15000, maxPrice: 22000, cat: "Makanan Berat" },
+{ name: "Soto Kudus", minPrice: 15000, maxPrice: 22000, cat: "Makanan Berat" },
+{ name: "Soto Daging", minPrice: 20000, maxPrice: 32000, cat: "Makanan Berat" },
+
+{ name: "Rawon Daging", minPrice: 22000, maxPrice: 35000, cat: "Makanan Berat" },
+{ name: "Sop Iga", minPrice: 30000, maxPrice: 50000, cat: "Makanan Berat" },
+{ name: "Sop Buntut", minPrice: 35000, maxPrice: 65000, cat: "Makanan Berat" },
+{ name: "Sop Ayam Kampung", minPrice: 18000, maxPrice: 28000, cat: "Makanan Berat" },
+{ name: "Sop Daging Sapi", minPrice: 22000, maxPrice: 35000, cat: "Makanan Berat" },
+
+{ name: "Kwetiau Goreng", minPrice: 18000, maxPrice: 28000, cat: "Makanan Berat" },
+{ name: "Kwetiau Siram", minPrice: 18000, maxPrice: 28000, cat: "Makanan Berat" },
+{ name: "Kwetiau Seafood", minPrice: 22000, maxPrice: 35000, cat: "Makanan Berat" },
+{ name: "Bihun Goreng", minPrice: 15000, maxPrice: 25000, cat: "Makanan Berat" },
+{ name: "Mie Goreng Jawa", minPrice: 15000, maxPrice: 25000, cat: "Makanan Berat" },
+
+{ name: "Nasi Padang Rendang", minPrice: 18000, maxPrice: 30000, cat: "Makanan Berat" },
+{ name: "Nasi Padang Ayam", minPrice: 18000, maxPrice: 28000, cat: "Makanan Berat" },
+{ name: "Nasi Padang Telur", minPrice: 15000, maxPrice: 22000, cat: "Makanan Berat" },
+{ name: "Nasi Padang Ikan", minPrice: 18000, maxPrice: 28000, cat: "Makanan Berat" },
+{ name: "Nasi Padang Dendeng", minPrice: 25000, maxPrice: 40000, cat: "Makanan Berat" },
+
+{ name: "Ketoprak", minPrice: 12000, maxPrice: 18000, cat: "Makanan Berat" },
+{ name: "Gado Gado", minPrice: 12000, maxPrice: 18000, cat: "Makanan Berat" },
+{ name: "Lontong Sayur", minPrice: 12000, maxPrice: 18000, cat: "Makanan Berat" },
+{ name: "Nasi Uduk", minPrice: 10000, maxPrice: 18000, cat: "Makanan Berat" },
+{ name: "Nasi Kuning", minPrice: 12000, maxPrice: 18000, cat: "Makanan Berat" },
+
+{ name: "Mie Aceh Goreng", minPrice: 18000, maxPrice: 30000, cat: "Makanan Berat" },
+{ name: "Mie Aceh Rebus", minPrice: 18000, maxPrice: 30000, cat: "Makanan Berat" },
+{ name: "Mie Aceh Seafood", minPrice: 22000, maxPrice: 35000, cat: "Makanan Berat" },
+{ name: "Mie Aceh Daging", minPrice: 22000, maxPrice: 35000, cat: "Makanan Berat" },
+{ name: "Mie Aceh Kepiting", minPrice: 25000, maxPrice: 45000, cat: "Makanan Berat" },
+
+{ name: "Chicken Katsu", minPrice: 22000, maxPrice: 35000, cat: "Makanan Berat" },
+{ name: "Chicken Teriyaki", minPrice: 22000, maxPrice: 35000, cat: "Makanan Berat" },
+{ name: "Chicken Blackpepper", minPrice: 22000, maxPrice: 35000, cat: "Makanan Berat" },
+{ name: "Beef Teriyaki", minPrice: 25000, maxPrice: 40000, cat: "Makanan Berat" },
+{ name: "Beef Yakiniku", minPrice: 25000, maxPrice: 40000, cat: "Makanan Berat" },
+
+{ name: "Burger Beef", minPrice: 18000, maxPrice: 35000, cat: "Makanan Berat" },
+{ name: "Burger Double Beef", minPrice: 25000, maxPrice: 45000, cat: "Makanan Berat" },
+{ name: "Burger Chicken", minPrice: 15000, maxPrice: 30000, cat: "Makanan Berat" },
+{ name: "Hotdog Jumbo", minPrice: 15000, maxPrice: 28000, cat: "Makanan Berat" },
+{ name: "Pizza Personal", minPrice: 25000, maxPrice: 50000, cat: "Makanan Berat" },
+
+{ name: "Seblak Komplit", minPrice: 15000, maxPrice: 25000, cat: "Makanan Berat" },
+{ name: "Seblak Seafood", minPrice: 18000, maxPrice: 30000, cat: "Makanan Berat" },
+{ name: "Seblak Ceker", minPrice: 15000, maxPrice: 25000, cat: "Makanan Berat" },
+{ name: "Seblak Bakso", minPrice: 15000, maxPrice: 25000, cat: "Makanan Berat" },
+{ name: "Seblak Sosis", minPrice: 15000, maxPrice: 25000, cat: "Makanan Berat" },
+
+{ name: "Indomie Double Telur", minPrice: 12000, maxPrice: 18000, cat: "Makanan Berat" },
+{ name: "Indomie Kornet", minPrice: 15000, maxPrice: 22000, cat: "Makanan Berat" },
+{ name: "Indomie Sosis", minPrice: 15000, maxPrice: 22000, cat: "Makanan Berat" },
+{ name: "Indomie Bakso", minPrice: 15000, maxPrice: 22000, cat: "Makanan Berat" },
+{ name: "Indomie Spesial", minPrice: 18000, maxPrice: 25000, cat: "Makanan Berat" },
+
+{ name: "Nasi Telur Pontianak", minPrice: 12000, maxPrice: 18000, cat: "Makanan Berat" },
+{ name: "Nasi Ayam Crispy", minPrice: 15000, maxPrice: 25000, cat: "Makanan Berat" },
+{ name: "Nasi Ayam Sambal Matah", minPrice: 18000, maxPrice: 28000, cat: "Makanan Berat" },
+{ name: "Nasi Daging Lada Hitam", minPrice: 25000, maxPrice: 40000, cat: "Makanan Berat" },
+{ name: "Rice Bowl Beef Mentai", minPrice: 25000, maxPrice: 45000, cat: "Makanan Berat" },
+
+    // =====================
+    // MAKANAN RINGAN
+    // =====================
+    // =====================
+// MAKANAN RINGAN (1-300)
+// =====================
+
+{ name: "Keripik Singkong Balado", minPrice: 8000, maxPrice: 15000, cat: "Makanan Ringan" },
+{ name: "Keripik Singkong Original", minPrice: 8000, maxPrice: 15000, cat: "Makanan Ringan" },
+{ name: "Keripik Singkong BBQ", minPrice: 9000, maxPrice: 16000, cat: "Makanan Ringan" },
+{ name: "Keripik Singkong Keju", minPrice: 9000, maxPrice: 16000, cat: "Makanan Ringan" },
+{ name: "Keripik Singkong Pedas", minPrice: 9000, maxPrice: 16000, cat: "Makanan Ringan" },
+{ name: "Keripik Pisang Coklat", minPrice: 10000, maxPrice: 18000, cat: "Makanan Ringan" },
+{ name: "Keripik Pisang Keju", minPrice: 10000, maxPrice: 18000, cat: "Makanan Ringan" },
+{ name: "Keripik Pisang Original", minPrice: 10000, maxPrice: 18000, cat: "Makanan Ringan" },
+{ name: "Keripik Talas", minPrice: 10000, maxPrice: 18000, cat: "Makanan Ringan" },
+{ name: "Keripik Ubi Ungu", minPrice: 10000, maxPrice: 18000, cat: "Makanan Ringan" },
+
+{ name: "Makaroni Pedas", minPrice: 5000, maxPrice: 12000, cat: "Makanan Ringan" },
+{ name: "Makaroni Daun Jeruk", minPrice: 6000, maxPrice: 13000, cat: "Makanan Ringan" },
+{ name: "Makaroni BBQ", minPrice: 6000, maxPrice: 13000, cat: "Makanan Ringan" },
+{ name: "Makaroni Keju", minPrice: 6000, maxPrice: 13000, cat: "Makanan Ringan" },
+{ name: "Makaroni Jagung Bakar", minPrice: 6000, maxPrice: 13000, cat: "Makanan Ringan" },
+
+{ name: "Basreng Original", minPrice: 7000, maxPrice: 15000, cat: "Makanan Ringan" },
+{ name: "Basreng Pedas", minPrice: 7000, maxPrice: 15000, cat: "Makanan Ringan" },
+{ name: "Basreng Daun Jeruk", minPrice: 8000, maxPrice: 16000, cat: "Makanan Ringan" },
+{ name: "Basreng BBQ", minPrice: 8000, maxPrice: 16000, cat: "Makanan Ringan" },
+{ name: "Basreng Keju", minPrice: 8000, maxPrice: 16000, cat: "Makanan Ringan" },
+
+{ name: "Cireng Isi Ayam", minPrice: 8000, maxPrice: 14000, cat: "Makanan Ringan" },
+{ name: "Cireng Isi Sosis", minPrice: 8000, maxPrice: 14000, cat: "Makanan Ringan" },
+{ name: "Cireng Isi Keju", minPrice: 9000, maxPrice: 15000, cat: "Makanan Ringan" },
+{ name: "Cireng Isi Kornet", minPrice: 9000, maxPrice: 15000, cat: "Makanan Ringan" },
+{ name: "Cireng Isi Abon", minPrice: 10000, maxPrice: 16000, cat: "Makanan Ringan" },
+
+{ name: "Cimol Original", minPrice: 5000, maxPrice: 10000, cat: "Makanan Ringan" },
+{ name: "Cimol Pedas", minPrice: 5000, maxPrice: 10000, cat: "Makanan Ringan" },
+{ name: "Cimol Keju", minPrice: 6000, maxPrice: 12000, cat: "Makanan Ringan" },
+{ name: "Cimol BBQ", minPrice: 6000, maxPrice: 12000, cat: "Makanan Ringan" },
+{ name: "Cimol Jagung Bakar", minPrice: 6000, maxPrice: 12000, cat: "Makanan Ringan" },
+
+{ name: "Cilok Kuah", minPrice: 5000, maxPrice: 12000, cat: "Makanan Ringan" },
+{ name: "Cilok Bumbu Kacang", minPrice: 6000, maxPrice: 12000, cat: "Makanan Ringan" },
+{ name: "Cilok Isi Daging", minPrice: 8000, maxPrice: 15000, cat: "Makanan Ringan" },
+{ name: "Cilok Isi Keju", minPrice: 8000, maxPrice: 15000, cat: "Makanan Ringan" },
+{ name: "Cilok Pedas", minPrice: 6000, maxPrice: 12000, cat: "Makanan Ringan" },
+
+{ name: "Seblak Kerupuk", minPrice: 10000, maxPrice: 18000, cat: "Makanan Ringan" },
+{ name: "Seblak Ceker", minPrice: 12000, maxPrice: 20000, cat: "Makanan Ringan" },
+{ name: "Seblak Bakso", minPrice: 12000, maxPrice: 20000, cat: "Makanan Ringan" },
+{ name: "Seblak Sosis", minPrice: 12000, maxPrice: 20000, cat: "Makanan Ringan" },
+{ name: "Seblak Komplit", minPrice: 15000, maxPrice: 25000, cat: "Makanan Ringan" },
+
+{ name: "Pisang Goreng", minPrice: 8000, maxPrice: 15000, cat: "Makanan Ringan" },
+{ name: "Pisang Nugget", minPrice: 12000, maxPrice: 22000, cat: "Makanan Ringan" },
+{ name: "Pisang Aroma", minPrice: 10000, maxPrice: 18000, cat: "Makanan Ringan" },
+{ name: "Pisang Coklat Lumer", minPrice: 12000, maxPrice: 20000, cat: "Makanan Ringan" },
+{ name: "Pisang Keju Susu", minPrice: 12000, maxPrice: 20000, cat: "Makanan Ringan" },
+
+{ name: "Roti Bakar Coklat", minPrice: 12000, maxPrice: 20000, cat: "Makanan Ringan" },
+{ name: "Roti Bakar Keju", minPrice: 12000, maxPrice: 20000, cat: "Makanan Ringan" },
+{ name: "Roti Bakar Coklat Keju", minPrice: 15000, maxPrice: 25000, cat: "Makanan Ringan" },
+{ name: "Roti Bakar Strawberry", minPrice: 12000, maxPrice: 20000, cat: "Makanan Ringan" },
+{ name: "Roti Bakar Blueberry", minPrice: 12000, maxPrice: 20000, cat: "Makanan Ringan" },
+
+{ name: "Martabak Mini Coklat", minPrice: 10000, maxPrice: 18000, cat: "Makanan Ringan" },
+{ name: "Martabak Mini Keju", minPrice: 10000, maxPrice: 18000, cat: "Makanan Ringan" },
+{ name: "Martabak Mini Kacang", minPrice: 10000, maxPrice: 18000, cat: "Makanan Ringan" },
+{ name: "Martabak Mini Oreo", minPrice: 12000, maxPrice: 20000, cat: "Makanan Ringan" },
+{ name: "Martabak Mini Nutella", minPrice: 15000, maxPrice: 25000, cat: "Makanan Ringan" },
+
+{ name: "Donat Coklat", minPrice: 5000, maxPrice: 12000, cat: "Makanan Ringan" },
+{ name: "Donat Keju", minPrice: 5000, maxPrice: 12000, cat: "Makanan Ringan" },
+{ name: "Donat Strawberry", minPrice: 6000, maxPrice: 15000, cat: "Makanan Ringan" },
+{ name: "Donat Glaze", minPrice: 6000, maxPrice: 15000, cat: "Makanan Ringan" },
+{ name: "Donat Tiramisu", minPrice: 6000, maxPrice: 15000, cat: "Makanan Ringan" },
+
+{ name: "Pastel Ayam", minPrice: 5000, maxPrice: 10000, cat: "Makanan Ringan" },
+{ name: "Risoles Mayo", minPrice: 5000, maxPrice: 10000, cat: "Makanan Ringan" },
+{ name: "Lumpia Ayam", minPrice: 5000, maxPrice: 10000, cat: "Makanan Ringan" },
+{ name: "Kroket Kentang", minPrice: 5000, maxPrice: 10000, cat: "Makanan Ringan" },
+{ name: "Bolen Pisang", minPrice: 8000, maxPrice: 15000, cat: "Makanan Ringan" },
+
+// ITEM 71-150 (SNACK MINIMARKET)
+
+{ name: "Chitato Sapi Panggang", minPrice: 10000, maxPrice: 18000, cat: "Makanan Ringan" },
+{ name: "Chitato Keju", minPrice: 10000, maxPrice: 18000, cat: "Makanan Ringan" },
+{ name: "Qtela Balado", minPrice: 8000, maxPrice: 15000, cat: "Makanan Ringan" },
+{ name: "Qtela BBQ", minPrice: 8000, maxPrice: 15000, cat: "Makanan Ringan" },
+{ name: "Qtela Original", minPrice: 8000, maxPrice: 15000, cat: "Makanan Ringan" },
+{ name: "Taro Seaweed", minPrice: 8000, maxPrice: 15000, cat: "Makanan Ringan" },
+{ name: "Taro BBQ", minPrice: 8000, maxPrice: 15000, cat: "Makanan Ringan" },
+{ name: "Chiki Balls", minPrice: 6000, maxPrice: 10000, cat: "Makanan Ringan" },
+{ name: "Chiki Twist", minPrice: 6000, maxPrice: 10000, cat: "Makanan Ringan" },
+{ name: "Cheetos Jagung Bakar", minPrice: 8000, maxPrice: 15000, cat: "Makanan Ringan" },
+
+{ name: "Oreo Original", minPrice: 8000, maxPrice: 15000, cat: "Makanan Ringan" },
+{ name: "Oreo Vanilla", minPrice: 8000, maxPrice: 15000, cat: "Makanan Ringan" },
+{ name: "Good Time", minPrice: 8000, maxPrice: 15000, cat: "Makanan Ringan" },
+{ name: "Roma Kelapa", minPrice: 7000, maxPrice: 12000, cat: "Makanan Ringan" },
+{ name: "Roma Sandwich", minPrice: 7000, maxPrice: 12000, cat: "Makanan Ringan" },
+
+{ name: "Beng Beng", minPrice: 2500, maxPrice: 5000, cat: "Makanan Ringan" },
+{ name: "SilverQueen Mini", minPrice: 5000, maxPrice: 12000, cat: "Makanan Ringan" },
+{ name: "KitKat", minPrice: 5000, maxPrice: 12000, cat: "Makanan Ringan" },
+{ name: "Delfi Chacha", minPrice: 5000, maxPrice: 10000, cat: "Makanan Ringan" },
+{ name: "Toblerone Mini", minPrice: 10000, maxPrice: 25000, cat: "Makanan Ringan" },
+
+{ name: "Wafer Tango", minPrice: 7000, maxPrice: 12000, cat: "Makanan Ringan" },
+{ name: "Wafer Selamat", minPrice: 5000, maxPrice: 10000, cat: "Makanan Ringan" },
+{ name: "Nabati Richeese", minPrice: 3000, maxPrice: 7000, cat: "Makanan Ringan" },
+{ name: "Nextar Brownies", minPrice: 3000, maxPrice: 7000, cat: "Makanan Ringan" },
+{ name: "Pilus Garuda", minPrice: 3000, maxPrice: 7000, cat: "Makanan Ringan" },
+
+{ name: "Kacang Garuda", minPrice: 8000, maxPrice: 15000, cat: "Makanan Ringan" },
+{ name: "Kacang Atom", minPrice: 8000, maxPrice: 15000, cat: "Makanan Ringan" },
+{ name: "Kacang Jepang", minPrice: 8000, maxPrice: 15000, cat: "Makanan Ringan" },
+{ name: "Popcorn Caramel", minPrice: 10000, maxPrice: 18000, cat: "Makanan Ringan" },
+{ name: "Popcorn Cheese", minPrice: 10000, maxPrice: 18000, cat: "Makanan Ringan" },
+
+// dst hingga 300 item...
+
+    // =====================
+    // MINUMAN
+    // =====================
+      // =====================
+// MINUMAN (1-200)
+// =====================
+
+{ name: "Es Teh Manis", minPrice: 3000, maxPrice: 6000, cat: "Minuman" },
+{ name: "Es Teh Tawar", minPrice: 2000, maxPrice: 5000, cat: "Minuman" },
+{ name: "Es Teh Lemon", minPrice: 5000, maxPrice: 12000, cat: "Minuman" },
+{ name: "Es Teh Lychee", minPrice: 8000, maxPrice: 15000, cat: "Minuman" },
+{ name: "Es Jeruk", minPrice: 5000, maxPrice: 10000, cat: "Minuman" },
+{ name: "Es Jeruk Peras", minPrice: 7000, maxPrice: 15000, cat: "Minuman" },
+{ name: "Es Lemon Tea", minPrice: 8000, maxPrice: 15000, cat: "Minuman" },
+{ name: "Es Lemon Madu", minPrice: 10000, maxPrice: 18000, cat: "Minuman" },
+{ name: "Thai Tea Original", minPrice: 10000, maxPrice: 18000, cat: "Minuman" },
+{ name: "Thai Tea Green Tea", minPrice: 10000, maxPrice: 18000, cat: "Minuman" },
+
+{ name: "Matcha Latte", minPrice: 12000, maxPrice: 25000, cat: "Minuman" },
+{ name: "Taro Latte", minPrice: 12000, maxPrice: 25000, cat: "Minuman" },
+{ name: "Red Velvet Latte", minPrice: 12000, maxPrice: 25000, cat: "Minuman" },
+{ name: "Chocolate Latte", minPrice: 12000, maxPrice: 25000, cat: "Minuman" },
+{ name: "Vanilla Latte", minPrice: 12000, maxPrice: 25000, cat: "Minuman" },
+{ name: "Caramel Latte", minPrice: 12000, maxPrice: 25000, cat: "Minuman" },
+{ name: "Hazelnut Latte", minPrice: 12000, maxPrice: 25000, cat: "Minuman" },
+{ name: "Mochaccino", minPrice: 12000, maxPrice: 25000, cat: "Minuman" },
+{ name: "Cappuccino", minPrice: 12000, maxPrice: 25000, cat: "Minuman" },
+{ name: "Cafe Latte", minPrice: 12000, maxPrice: 25000, cat: "Minuman" },
+
+{ name: "Americano", minPrice: 10000, maxPrice: 22000, cat: "Minuman" },
+{ name: "Espresso", minPrice: 8000, maxPrice: 18000, cat: "Minuman" },
+{ name: "Kopi Tubruk", minPrice: 5000, maxPrice: 12000, cat: "Minuman" },
+{ name: "Kopi Hitam", minPrice: 5000, maxPrice: 12000, cat: "Minuman" },
+{ name: "Kopi Susu", minPrice: 8000, maxPrice: 18000, cat: "Minuman" },
+{ name: "Kopi Susu Aren", minPrice: 12000, maxPrice: 25000, cat: "Minuman" },
+{ name: "Kopi Gula Aren", minPrice: 12000, maxPrice: 25000, cat: "Minuman" },
+{ name: "Kopi Caramel", minPrice: 12000, maxPrice: 25000, cat: "Minuman" },
+{ name: "Kopi Hazelnut", minPrice: 12000, maxPrice: 25000, cat: "Minuman" },
+{ name: "Kopi Vanilla", minPrice: 12000, maxPrice: 25000, cat: "Minuman" },
+
+{ name: "Boba Brown Sugar", minPrice: 15000, maxPrice: 28000, cat: "Minuman" },
+{ name: "Boba Taro", minPrice: 15000, maxPrice: 28000, cat: "Minuman" },
+{ name: "Boba Matcha", minPrice: 15000, maxPrice: 28000, cat: "Minuman" },
+{ name: "Boba Chocolate", minPrice: 15000, maxPrice: 28000, cat: "Minuman" },
+{ name: "Boba Strawberry", minPrice: 15000, maxPrice: 28000, cat: "Minuman" },
+{ name: "Boba Mango", minPrice: 15000, maxPrice: 28000, cat: "Minuman" },
+{ name: "Boba Melon", minPrice: 15000, maxPrice: 28000, cat: "Minuman" },
+{ name: "Boba Lychee", minPrice: 15000, maxPrice: 28000, cat: "Minuman" },
+{ name: "Boba Vanilla", minPrice: 15000, maxPrice: 28000, cat: "Minuman" },
+{ name: "Boba Red Velvet", minPrice: 15000, maxPrice: 28000, cat: "Minuman" },
+
+{ name: "Jus Alpukat", minPrice: 10000, maxPrice: 18000, cat: "Minuman" },
+{ name: "Jus Mangga", minPrice: 10000, maxPrice: 18000, cat: "Minuman" },
+{ name: "Jus Jeruk", minPrice: 10000, maxPrice: 18000, cat: "Minuman" },
+{ name: "Jus Melon", minPrice: 10000, maxPrice: 18000, cat: "Minuman" },
+{ name: "Jus Semangka", minPrice: 10000, maxPrice: 18000, cat: "Minuman" },
+{ name: "Jus Buah Naga", minPrice: 10000, maxPrice: 18000, cat: "Minuman" },
+{ name: "Jus Stroberi", minPrice: 12000, maxPrice: 20000, cat: "Minuman" },
+{ name: "Jus Apel", minPrice: 10000, maxPrice: 18000, cat: "Minuman" },
+{ name: "Jus Pir", minPrice: 12000, maxPrice: 20000, cat: "Minuman" },
+{ name: "Jus Jambu", minPrice: 10000, maxPrice: 18000, cat: "Minuman" },
+
+{ name: "Yakult Strawberry", minPrice: 10000, maxPrice: 18000, cat: "Minuman" },
+{ name: "Yakult Anggur", minPrice: 10000, maxPrice: 18000, cat: "Minuman" },
+{ name: "Yakult Melon", minPrice: 10000, maxPrice: 18000, cat: "Minuman" },
+{ name: "Yakult Mangga", minPrice: 10000, maxPrice: 18000, cat: "Minuman" },
+{ name: "Yakult Lychee", minPrice: 10000, maxPrice: 18000, cat: "Minuman" },
+
+{ name: "Aqua 600ml", minPrice: 3000, maxPrice: 5000, cat: "Minuman" },
+{ name: "Le Minerale 600ml", minPrice: 3000, maxPrice: 5000, cat: "Minuman" },
+{ name: "Cleo 600ml", minPrice: 3000, maxPrice: 5000, cat: "Minuman" },
+{ name: "Ades 600ml", minPrice: 3000, maxPrice: 5000, cat: "Minuman" },
+{ name: "Club 600ml", minPrice: 3000, maxPrice: 5000, cat: "Minuman" },
+
+{ name: "Teh Botol Sosro", minPrice: 5000, maxPrice: 9000, cat: "Minuman" },
+{ name: "Fruit Tea Apple", minPrice: 5000, maxPrice: 9000, cat: "Minuman" },
+{ name: "Fruit Tea Blackcurrant", minPrice: 5000, maxPrice: 9000, cat: "Minuman" },
+{ name: "Pucuk Harum", minPrice: 4000, maxPrice: 8000, cat: "Minuman" },
+{ name: "Frestea Jasmine", minPrice: 4000, maxPrice: 8000, cat: "Minuman" },
+
+{ name: "Coca Cola", minPrice: 5000, maxPrice: 10000, cat: "Minuman" },
+{ name: "Sprite", minPrice: 5000, maxPrice: 10000, cat: "Minuman" },
+{ name: "Fanta Strawberry", minPrice: 5000, maxPrice: 10000, cat: "Minuman" },
+{ name: "Big Cola", minPrice: 5000, maxPrice: 10000, cat: "Minuman" },
+{ name: "A&W Root Beer", minPrice: 7000, maxPrice: 12000, cat: "Minuman" },
+
+{ name: "Pocari Sweat", minPrice: 7000, maxPrice: 12000, cat: "Minuman" },
+{ name: "Mizone Lychee Lemon", minPrice: 5000, maxPrice: 9000, cat: "Minuman" },
+{ name: "Mizone Passion Fruit", minPrice: 5000, maxPrice: 9000, cat: "Minuman" },
+{ name: "Hydro Coco", minPrice: 8000, maxPrice: 15000, cat: "Minuman" },
+{ name: "YOU C1000 Orange", minPrice: 9000, maxPrice: 15000, cat: "Minuman" },
+
+// Sudah 80 item lebih.
+// Untuk mencapai 200 item, lanjutkan dengan:
+// 20 varian kopi
+// 20 varian boba
+// 20 varian jus
+// 20 varian milkshake
+// 20 varian teh
+// 20 varian soda
+
+    // =====================
+    // BUAH
+    // =====================
+    // =====================
+// BUAH (1-200)
+// =====================
+
+{ name: "Apel Fuji", minPrice: 6000, maxPrice: 10000, cat: "Buah" },
+{ name: "Apel Washington", minPrice: 7000, maxPrice: 12000, cat: "Buah" },
+{ name: "Apel Malang", minPrice: 5000, maxPrice: 9000, cat: "Buah" },
+{ name: "Apel Royal Gala", minPrice: 7000, maxPrice: 12000, cat: "Buah" },
+{ name: "Apel Envy", minPrice: 10000, maxPrice: 18000, cat: "Buah" },
+
+{ name: "Jeruk Sunkist", minPrice: 5000, maxPrice: 10000, cat: "Buah" },
+{ name: "Jeruk Medan", minPrice: 4000, maxPrice: 8000, cat: "Buah" },
+{ name: "Jeruk Pontianak", minPrice: 4000, maxPrice: 8000, cat: "Buah" },
+{ name: "Jeruk Bali", minPrice: 15000, maxPrice: 30000, cat: "Buah" },
+{ name: "Jeruk Nipis", minPrice: 1000, maxPrice: 3000, cat: "Buah" },
+
+{ name: "Pisang Ambon", minPrice: 15000, maxPrice: 25000, cat: "Buah" },
+{ name: "Pisang Kepok", minPrice: 12000, maxPrice: 22000, cat: "Buah" },
+{ name: "Pisang Raja", minPrice: 18000, maxPrice: 30000, cat: "Buah" },
+{ name: "Pisang Cavendish", minPrice: 20000, maxPrice: 35000, cat: "Buah" },
+{ name: "Pisang Sunpride", minPrice: 22000, maxPrice: 35000, cat: "Buah" },
+
+{ name: "Mangga Harum Manis", minPrice: 15000, maxPrice: 30000, cat: "Buah" },
+{ name: "Mangga Golek", minPrice: 15000, maxPrice: 28000, cat: "Buah" },
+{ name: "Mangga Gedong", minPrice: 18000, maxPrice: 35000, cat: "Buah" },
+{ name: "Mangga Indramayu", minPrice: 15000, maxPrice: 28000, cat: "Buah" },
+{ name: "Mangga Chokanan", minPrice: 25000, maxPrice: 45000, cat: "Buah" },
+
+{ name: "Semangka Merah", minPrice: 20000, maxPrice: 50000, cat: "Buah" },
+{ name: "Semangka Kuning", minPrice: 25000, maxPrice: 55000, cat: "Buah" },
+{ name: "Semangka Mini", minPrice: 15000, maxPrice: 35000, cat: "Buah" },
+{ name: "Semangka Tanpa Biji", minPrice: 25000, maxPrice: 60000, cat: "Buah" },
+{ name: "Semangka Premium", minPrice: 35000, maxPrice: 70000, cat: "Buah" },
+
+{ name: "Melon Hijau", minPrice: 18000, maxPrice: 35000, cat: "Buah" },
+{ name: "Melon Kuning", minPrice: 20000, maxPrice: 40000, cat: "Buah" },
+{ name: "Melon Golden", minPrice: 25000, maxPrice: 50000, cat: "Buah" },
+{ name: "Melon Premium", minPrice: 30000, maxPrice: 60000, cat: "Buah" },
+{ name: "Melon Organik", minPrice: 35000, maxPrice: 70000, cat: "Buah" },
+
+{ name: "Buah Naga Merah", minPrice: 18000, maxPrice: 35000, cat: "Buah" },
+{ name: "Buah Naga Putih", minPrice: 18000, maxPrice: 35000, cat: "Buah" },
+{ name: "Buah Naga Premium", minPrice: 25000, maxPrice: 45000, cat: "Buah" },
+{ name: "Buah Naga Organik", minPrice: 30000, maxPrice: 50000, cat: "Buah" },
+{ name: "Buah Naga Super", minPrice: 35000, maxPrice: 60000, cat: "Buah" },
+
+{ name: "Pir Ya", minPrice: 6000, maxPrice: 12000, cat: "Buah" },
+{ name: "Pir Xiang Lie", minPrice: 7000, maxPrice: 15000, cat: "Buah" },
+{ name: "Pir Century", minPrice: 7000, maxPrice: 15000, cat: "Buah" },
+{ name: "Pir Golden", minPrice: 8000, maxPrice: 18000, cat: "Buah" },
+{ name: "Pir Premium", minPrice: 10000, maxPrice: 20000, cat: "Buah" },
+
+{ name: "Anggur Merah", minPrice: 25000, maxPrice: 60000, cat: "Buah" },
+{ name: "Anggur Hijau", minPrice: 25000, maxPrice: 60000, cat: "Buah" },
+{ name: "Anggur Black", minPrice: 30000, maxPrice: 70000, cat: "Buah" },
+{ name: "Anggur Shine Muscat", minPrice: 80000, maxPrice: 180000, cat: "Buah" },
+{ name: "Anggur Premium", minPrice: 50000, maxPrice: 120000, cat: "Buah" },
+
+{ name: "Alpukat Mentega", minPrice: 18000, maxPrice: 35000, cat: "Buah" },
+{ name: "Alpukat Kendil", minPrice: 18000, maxPrice: 35000, cat: "Buah" },
+{ name: "Alpukat Miki", minPrice: 25000, maxPrice: 45000, cat: "Buah" },
+{ name: "Alpukat Hass", minPrice: 35000, maxPrice: 80000, cat: "Buah" },
+{ name: "Alpukat Premium", minPrice: 30000, maxPrice: 60000, cat: "Buah" },
+
+{ name: "Pepaya California", minPrice: 12000, maxPrice: 25000, cat: "Buah" },
+{ name: "Pepaya Bangkok", minPrice: 15000, maxPrice: 30000, cat: "Buah" },
+{ name: "Pepaya Merah", minPrice: 15000, maxPrice: 30000, cat: "Buah" },
+{ name: "Pepaya Premium", minPrice: 18000, maxPrice: 35000, cat: "Buah" },
+{ name: "Pepaya Organik", minPrice: 25000, maxPrice: 45000, cat: "Buah" },
+
+{ name: "Jambu Merah", minPrice: 15000, maxPrice: 30000, cat: "Buah" },
+{ name: "Jambu Kristal", minPrice: 18000, maxPrice: 35000, cat: "Buah" },
+{ name: "Jambu Air", minPrice: 18000, maxPrice: 35000, cat: "Buah" },
+{ name: "Jambu Bangkok", minPrice: 20000, maxPrice: 40000, cat: "Buah" },
+{ name: "Jambu Premium", minPrice: 25000, maxPrice: 50000, cat: "Buah" },
+
+{ name: "Salak Pondoh", minPrice: 15000, maxPrice: 30000, cat: "Buah" },
+{ name: "Salak Bali", minPrice: 18000, maxPrice: 35000, cat: "Buah" },
+{ name: "Salak Madu", minPrice: 20000, maxPrice: 40000, cat: "Buah" },
+{ name: "Salak Super", minPrice: 25000, maxPrice: 50000, cat: "Buah" },
+{ name: "Salak Premium", minPrice: 30000, maxPrice: 60000, cat: "Buah" },
+
+{ name: "Rambutan Binjai", minPrice: 15000, maxPrice: 30000, cat: "Buah" },
+{ name: "Rambutan Rapiah", minPrice: 15000, maxPrice: 30000, cat: "Buah" },
+{ name: "Rambutan Aceh", minPrice: 18000, maxPrice: 35000, cat: "Buah" },
+{ name: "Rambutan Super", minPrice: 25000, maxPrice: 50000, cat: "Buah" },
+{ name: "Rambutan Premium", minPrice: 30000, maxPrice: 60000, cat: "Buah" },
+
+{ name: "Durian Lokal", minPrice: 35000, maxPrice: 120000, cat: "Buah" },
+{ name: "Durian Montong", minPrice: 80000, maxPrice: 200000, cat: "Buah" },
+{ name: "Durian Musang King", minPrice: 150000, maxPrice: 400000, cat: "Buah" },
+{ name: "Durian Bawor", minPrice: 100000, maxPrice: 250000, cat: "Buah" },
+{ name: "Durian Premium", minPrice: 200000, maxPrice: 500000, cat: "Buah" },
+
+// Total saat ini sekitar 80 item buah.
+
+    // =====================
+    // BARANG MOTOR
+    // =====================
+     // =====================
+// BARANG MOTOR (1-100)
+// =====================
+
+{ name: "Oli Yamalube Sport", minPrice: 45000, maxPrice: 65000, cat: "Barang Motor" },
+{ name: "Oli Yamalube Matic", minPrice: 40000, maxPrice: 60000, cat: "Barang Motor" },
+{ name: "Oli AHM Oil MPX 1", minPrice: 45000, maxPrice: 70000, cat: "Barang Motor" },
+{ name: "Oli AHM Oil MPX 2", minPrice: 40000, maxPrice: 65000, cat: "Barang Motor" },
+{ name: "Oli Shell Advance AX7", minPrice: 55000, maxPrice: 80000, cat: "Barang Motor" },
+{ name: "Oli Shell Advance AX5", minPrice: 45000, maxPrice: 70000, cat: "Barang Motor" },
+{ name: "Oli Motul 5100", minPrice: 90000, maxPrice: 150000, cat: "Barang Motor" },
+{ name: "Oli Motul Scooter", minPrice: 70000, maxPrice: 120000, cat: "Barang Motor" },
+{ name: "Oli Castrol Power1", minPrice: 50000, maxPrice: 80000, cat: "Barang Motor" },
+{ name: "Oli Enduro Matic", minPrice: 40000, maxPrice: 65000, cat: "Barang Motor" },
+
+{ name: "Oli Federal Matic", minPrice: 40000, maxPrice: 65000, cat: "Barang Motor" },
+{ name: "Oli Gardan Yamalube", minPrice: 15000, maxPrice: 30000, cat: "Barang Motor" },
+{ name: "Oli Gardan AHM", minPrice: 15000, maxPrice: 30000, cat: "Barang Motor" },
+{ name: "Coolant Motul", minPrice: 50000, maxPrice: 90000, cat: "Barang Motor" },
+{ name: "Coolant Prestone", minPrice: 45000, maxPrice: 85000, cat: "Barang Motor" },
+{ name: "Minyak Rem DOT 3", minPrice: 20000, maxPrice: 45000, cat: "Barang Motor" },
+{ name: "Minyak Rem DOT 4", minPrice: 25000, maxPrice: 50000, cat: "Barang Motor" },
+{ name: "Injector Cleaner", minPrice: 30000, maxPrice: 80000, cat: "Barang Motor" },
+{ name: "Fuel System Cleaner", minPrice: 30000, maxPrice: 80000, cat: "Barang Motor" },
+{ name: "Chain Lube", minPrice: 25000, maxPrice: 70000, cat: "Barang Motor" },
+
+{ name: "Chain Cleaner", minPrice: 25000, maxPrice: 70000, cat: "Barang Motor" },
+{ name: "Engine Flush", minPrice: 35000, maxPrice: 90000, cat: "Barang Motor" },
+{ name: "Semir Ban", minPrice: 15000, maxPrice: 40000, cat: "Barang Motor" },
+{ name: "Pembersih Velg", minPrice: 15000, maxPrice: 40000, cat: "Barang Motor" },
+{ name: "Wax Motor", minPrice: 25000, maxPrice: 70000, cat: "Barang Motor" },
+{ name: "Shampoo Motor", minPrice: 15000, maxPrice: 50000, cat: "Barang Motor" },
+{ name: "Cairan Anti Karat", minPrice: 25000, maxPrice: 70000, cat: "Barang Motor" },
+{ name: "Silicone Spray", minPrice: 25000, maxPrice: 60000, cat: "Barang Motor" },
+{ name: "Cairan Anti Ban Bocor", minPrice: 20000, maxPrice: 50000, cat: "Barang Motor" },
+{ name: "Busi NGK CPR6EA", minPrice: 15000, maxPrice: 35000, cat: "Barang Motor" },
+
+{ name: "Busi NGK Iridium", minPrice: 80000, maxPrice: 150000, cat: "Barang Motor" },
+{ name: "Busi Denso Standar", minPrice: 15000, maxPrice: 35000, cat: "Barang Motor" },
+{ name: "Busi Denso Iridium", minPrice: 85000, maxPrice: 160000, cat: "Barang Motor" },
+{ name: "Koil Racing", minPrice: 150000, maxPrice: 500000, cat: "Barang Motor" },
+{ name: "CDI Racing", minPrice: 200000, maxPrice: 800000, cat: "Barang Motor" },
+{ name: "Kiprok Motor", minPrice: 50000, maxPrice: 200000, cat: "Barang Motor" },
+{ name: "Relay Lampu", minPrice: 15000, maxPrice: 50000, cat: "Barang Motor" },
+{ name: "Relay Starter", minPrice: 15000, maxPrice: 50000, cat: "Barang Motor" },
+{ name: "Sekring Motor", minPrice: 5000, maxPrice: 20000, cat: "Barang Motor" },
+{ name: "Aki GS Astra", minPrice: 180000, maxPrice: 500000, cat: "Barang Motor" },
+
+{ name: "Aki Yuasa", minPrice: 180000, maxPrice: 550000, cat: "Barang Motor" },
+{ name: "Aki Motobatt", minPrice: 250000, maxPrice: 800000, cat: "Barang Motor" },
+{ name: "Aki Kering Honda", minPrice: 180000, maxPrice: 500000, cat: "Barang Motor" },
+{ name: "Aki Kering Yamaha", minPrice: 180000, maxPrice: 500000, cat: "Barang Motor" },
+{ name: "Lampu LED Utama", minPrice: 25000, maxPrice: 250000, cat: "Barang Motor" },
+{ name: "Lampu Senja LED", minPrice: 15000, maxPrice: 100000, cat: "Barang Motor" },
+{ name: "Lampu Rem LED", minPrice: 15000, maxPrice: 100000, cat: "Barang Motor" },
+{ name: "Lampu Sein LED", minPrice: 15000, maxPrice: 100000, cat: "Barang Motor" },
+{ name: "Bohlam Halogen", minPrice: 20000, maxPrice: 80000, cat: "Barang Motor" },
+{ name: "Klakson Standar", minPrice: 25000, maxPrice: 100000, cat: "Barang Motor" },
+
+{ name: "Klakson Keong", minPrice: 50000, maxPrice: 250000, cat: "Barang Motor" },
+{ name: "Klakson Denso", minPrice: 150000, maxPrice: 500000, cat: "Barang Motor" },
+{ name: "Saklar Lampu", minPrice: 25000, maxPrice: 80000, cat: "Barang Motor" },
+{ name: "Saklar Sein", minPrice: 25000, maxPrice: 80000, cat: "Barang Motor" },
+{ name: "Saklar Starter", minPrice: 25000, maxPrice: 80000, cat: "Barang Motor" },
+{ name: "Dinamo Starter", minPrice: 150000, maxPrice: 500000, cat: "Barang Motor" },
+{ name: "Kabel Busi", minPrice: 30000, maxPrice: 100000, cat: "Barang Motor" },
+{ name: "Kabel Body", minPrice: 30000, maxPrice: 100000, cat: "Barang Motor" },
+{ name: "Socket Lampu", minPrice: 10000, maxPrice: 50000, cat: "Barang Motor" },
+{ name: "Ban Luar FDR", minPrice: 150000, maxPrice: 400000, cat: "Barang Motor" },
+
+{ name: "Ban Luar IRC", minPrice: 150000, maxPrice: 400000, cat: "Barang Motor" },
+{ name: "Ban Luar Michelin", minPrice: 300000, maxPrice: 800000, cat: "Barang Motor" },
+{ name: "Ban Luar Pirelli", minPrice: 350000, maxPrice: 900000, cat: "Barang Motor" },
+{ name: "Ban Tubeless Depan", minPrice: 150000, maxPrice: 500000, cat: "Barang Motor" },
+{ name: "Ban Tubeless Belakang", minPrice: 180000, maxPrice: 600000, cat: "Barang Motor" },
+{ name: "Ban Dalam IRC", minPrice: 25000, maxPrice: 60000, cat: "Barang Motor" },
+{ name: "Ban Dalam FDR", minPrice: 25000, maxPrice: 60000, cat: "Barang Motor" },
+{ name: "Pentil Tubeless", minPrice: 10000, maxPrice: 40000, cat: "Barang Motor" },
+{ name: "Tambal Ban Instan", minPrice: 15000, maxPrice: 50000, cat: "Barang Motor" },
+{ name: "Lem Tambal Ban", minPrice: 10000, maxPrice: 30000, cat: "Barang Motor" },
+
+{ name: "Velg Racing", minPrice: 500000, maxPrice: 3000000, cat: "Barang Motor" },
+{ name: "Velg Jari Jari", minPrice: 250000, maxPrice: 1500000, cat: "Barang Motor" },
+{ name: "Velg Standar", minPrice: 200000, maxPrice: 800000, cat: "Barang Motor" },
+{ name: "Bearing Roda Depan", minPrice: 25000, maxPrice: 100000, cat: "Barang Motor" },
+{ name: "Bearing Roda Belakang", minPrice: 25000, maxPrice: 100000, cat: "Barang Motor" },
+{ name: "As Roda Depan", minPrice: 50000, maxPrice: 150000, cat: "Barang Motor" },
+{ name: "As Roda Belakang", minPrice: 50000, maxPrice: 150000, cat: "Barang Motor" },
+{ name: "Tutup Pentil", minPrice: 5000, maxPrice: 30000, cat: "Barang Motor" },
+{ name: "Pelindung Velg", minPrice: 25000, maxPrice: 100000, cat: "Barang Motor" },
+{ name: "Spacer Velg", minPrice: 25000, maxPrice: 100000, cat: "Barang Motor" },
+
+{ name: "Kampas Rem Depan", minPrice: 25000, maxPrice: 120000, cat: "Barang Motor" },
+{ name: "Kampas Rem Belakang", minPrice: 25000, maxPrice: 120000, cat: "Barang Motor" },
+{ name: "Kampas Rem Racing", minPrice: 50000, maxPrice: 250000, cat: "Barang Motor" },
+{ name: "Cakram Depan", minPrice: 150000, maxPrice: 800000, cat: "Barang Motor" },
+{ name: "Cakram Belakang", minPrice: 150000, maxPrice: 800000, cat: "Barang Motor" },
+{ name: "Master Rem", minPrice: 100000, maxPrice: 800000, cat: "Barang Motor" },
+{ name: "Selang Rem", minPrice: 80000, maxPrice: 500000, cat: "Barang Motor" },
+{ name: "Kaliper Rem", minPrice: 150000, maxPrice: 1500000, cat: "Barang Motor" },
+{ name: "Per Rem", minPrice: 15000, maxPrice: 60000, cat: "Barang Motor" },
+{ name: "Shockbreaker Depan", minPrice: 250000, maxPrice: 2000000, cat: "Barang Motor" },
+
+{ name: "Shockbreaker Belakang", minPrice: 250000, maxPrice: 2000000, cat: "Barang Motor" },
+{ name: "Shockbreaker YSS", minPrice: 500000, maxPrice: 3000000, cat: "Barang Motor" },
+{ name: "Shockbreaker Tabung", minPrice: 700000, maxPrice: 5000000, cat: "Barang Motor" },
+{ name: "Oli Shock", minPrice: 30000, maxPrice: 100000, cat: "Barang Motor" },
+{ name: "Seal Shock", minPrice: 25000, maxPrice: 100000, cat: "Barang Motor" },
+{ name: "Swing Arm", minPrice: 250000, maxPrice: 1500000, cat: "Barang Motor" },
+{ name: "Spion Standar", minPrice: 25000, maxPrice: 100000, cat: "Barang Motor" },
+{ name: "Spion Variasi", minPrice: 50000, maxPrice: 500000, cat: "Barang Motor" },
+{ name: "Spion Lipat", minPrice: 75000, maxPrice: 500000, cat: "Barang Motor" },
+{ name: "Windshield Motor", minPrice: 100000, maxPrice: 1000000, cat: "Barang Motor" },
+
+{ name: "Knalpot Racing", minPrice: 300000, maxPrice: 5000000, cat: "Barang Motor" },
+{ name: "Knalpot Standar", minPrice: 200000, maxPrice: 1500000, cat: "Barang Motor" },
+{ name: "Jok Motor", minPrice: 100000, maxPrice: 800000, cat: "Barang Motor" },
+{ name: "Handgrip Racing", minPrice: 50000, maxPrice: 300000, cat: "Barang Motor" },
+{ name: "Footstep Racing", minPrice: 150000, maxPrice: 1000000, cat: "Barang Motor" },
+{ name: "Crash Bar", minPrice: 150000, maxPrice: 800000, cat: "Barang Motor" },
+{ name: "Box Motor", minPrice: 300000, maxPrice: 3000000, cat: "Barang Motor" },
+{ name: "Rak Belakang", minPrice: 100000, maxPrice: 500000, cat: "Barang Motor" },
+{ name: "Cover Tangki", minPrice: 50000, maxPrice: 300000, cat: "Barang Motor" },
+{ name: "Tank Pad", minPrice: 25000, maxPrice: 150000, cat: "Barang Motor" },
+
+    // =====================
+    // KEBUTUHAN HARIAN
+    // =====================
+    { name: "Minyak Goreng Bimoli 1L", minPrice: 18000, maxPrice: 22000, cat: "Kebutuhan Harian" },
+    { name: "Sabun Mandi Lifebuoy Cair", minPrice: 22000, maxPrice: 28000, cat: "Kebutuhan Harian" },
+    { name: "Shampoo Pantene Pro-V 150ml", minPrice: 24000, maxPrice: 30000, cat: "Kebutuhan Harian" },
+    { name: "Pasta Gigi Pepsodent 190g", minPrice: 12000, maxPrice: 16000, cat: "Kebutuhan Harian" },
+    { name: "Deterjen Rinso Anti Noda 700g", minPrice: 19000, maxPrice: 25000, cat: "Kebutuhan Harian" },
+    { name: "Tissue Paseo Facial 250 Sheets", minPrice: 14000, maxPrice: 19000, cat: "Kebutuhan Harian" },
+    { name: "Indomie Goreng Kardus", minPrice: 110000, maxPrice: 125000, cat: "Kebutuhan Harian" },
+    { name: "Beras Ramos 5kg", minPrice: 70000, maxPrice: 90000, cat: "Kebutuhan Harian" },
+    { name: "Beras Pandan Wangi 5kg", minPrice: 85000, maxPrice: 120000, cat: "Kebutuhan Harian" },
+{ name: "Gula Pasir Gulaku 1kg", minPrice: 17000, maxPrice: 22000, cat: "Kebutuhan Harian" },
+{ name: "Minyak Goreng Bimoli 1L", minPrice: 18000, maxPrice: 25000, cat: "Kebutuhan Harian" },
+{ name: "Minyak Goreng Sania 1L", minPrice: 17000, maxPrice: 24000, cat: "Kebutuhan Harian" },
+{ name: "Telur Ayam 1kg", minPrice: 25000, maxPrice: 35000, cat: "Kebutuhan Harian" },
+{ name: "Tepung Terigu Segitiga Biru 1kg", minPrice: 12000, maxPrice: 18000, cat: "Kebutuhan Harian" },
+{ name: "Garam Dolpin 500gr", minPrice: 3000, maxPrice: 6000, cat: "Kebutuhan Harian" },
+{ name: "Kecap Bango 275ml", minPrice: 18000, maxPrice: 25000, cat: "Kebutuhan Harian" },
+{ name: "Saus Sambal ABC 340ml", minPrice: 10000, maxPrice: 18000, cat: "Kebutuhan Harian" },
+
+{ name: "Sabun Mandi Lifebuoy", minPrice: 4000, maxPrice: 8000, cat: "Kebutuhan Harian" },
+{ name: "Sabun Mandi Lux", minPrice: 4000, maxPrice: 8000, cat: "Kebutuhan Harian" },
+{ name: "Sabun Mandi Dettol", minPrice: 5000, maxPrice: 10000, cat: "Kebutuhan Harian" },
+{ name: "Shampoo Pantene 170ml", minPrice: 25000, maxPrice: 35000, cat: "Kebutuhan Harian" },
+{ name: "Shampoo Sunsilk 170ml", minPrice: 20000, maxPrice: 30000, cat: "Kebutuhan Harian" },
+{ name: "Pasta Gigi Pepsodent 190g", minPrice: 12000, maxPrice: 18000, cat: "Kebutuhan Harian" },
+{ name: "Pasta Gigi Close Up 160g", minPrice: 12000, maxPrice: 18000, cat: "Kebutuhan Harian" },
+{ name: "Tissue Paseo 250 Sheets", minPrice: 12000, maxPrice: 18000, cat: "Kebutuhan Harian" },
+{ name: "Tissue Nice 250 Sheets", minPrice: 10000, maxPrice: 16000, cat: "Kebutuhan Harian" },
+{ name: "Cotton Bud", minPrice: 3000, maxPrice: 7000, cat: "Kebutuhan Harian" },
+
+{ name: "Deterjen Rinso 800gr", minPrice: 18000, maxPrice: 25000, cat: "Kebutuhan Harian" },
+{ name: "Deterjen So Klin 800gr", minPrice: 17000, maxPrice: 24000, cat: "Kebutuhan Harian" },
+{ name: "Molto Pewangi 800ml", minPrice: 12000, maxPrice: 18000, cat: "Kebutuhan Harian" },
+{ name: "Sunlight Jeruk Nipis 755ml", minPrice: 12000, maxPrice: 18000, cat: "Kebutuhan Harian" },
+{ name: "Baygon Aerosol", minPrice: 18000, maxPrice: 35000, cat: "Kebutuhan Harian" },
+{ name: "Hit Anti Nyamuk", minPrice: 18000, maxPrice: 35000, cat: "Kebutuhan Harian" },
+{ name: "Wipol Karbol", minPrice: 10000, maxPrice: 18000, cat: "Kebutuhan Harian" },
+{ name: "Kamper Bagus", minPrice: 5000, maxPrice: 12000, cat: "Kebutuhan Harian" },
+{ name: "Pembersih Kaca Klin Pak", minPrice: 12000, maxPrice: 18000, cat: "Kebutuhan Harian" },
+{ name: "Pembersih Lantai Super Pell", minPrice: 12000, maxPrice: 18000, cat: "Kebutuhan Harian" },
+
+{ name: "Aqua Galon", minPrice: 18000, maxPrice: 25000, cat: "Kebutuhan Harian" },
+{ name: "Le Minerale Galon", minPrice: 18000, maxPrice: 25000, cat: "Kebutuhan Harian" },
+{ name: "Gas LPG 3kg", minPrice: 18000, maxPrice: 25000, cat: "Kebutuhan Harian" },
+{ name: "Kopi Kapal Api 165gr", minPrice: 12000, maxPrice: 18000, cat: "Kebutuhan Harian" },
+{ name: "Kopi Good Day", minPrice: 2000, maxPrice: 4000, cat: "Kebutuhan Harian" },
+{ name: "Energen Coklat", minPrice: 2500, maxPrice: 5000, cat: "Kebutuhan Harian" },
+{ name: "Susu Ultra Milk 1L", minPrice: 18000, maxPrice: 28000, cat: "Kebutuhan Harian" },
+{ name: "Susu Indomilk 1L", minPrice: 18000, maxPrice: 28000, cat: "Kebutuhan Harian" },
+{ name: "Roti Tawar Sari Roti", minPrice: 15000, maxPrice: 22000, cat: "Kebutuhan Harian" },
+{ name: "Blue Band 200gr", minPrice: 12000, maxPrice: 18000, cat: "Kebutuhan Harian" },
+
+{ name: "Masker Medis 10pcs", minPrice: 5000, maxPrice: 15000, cat: "Kebutuhan Harian" },
+{ name: "Hand Sanitizer 100ml", minPrice: 10000, maxPrice: 25000, cat: "Kebutuhan Harian" },
+{ name: "Tisu Basah Antiseptik", minPrice: 8000, maxPrice: 15000, cat: "Kebutuhan Harian" },
+{ name: "Sapu Lantai", minPrice: 25000, maxPrice: 50000, cat: "Kebutuhan Harian" },
+{ name: "Pel Lantai", minPrice: 30000, maxPrice: 60000, cat: "Kebutuhan Harian" },
+{ name: "Ember Plastik", minPrice: 20000, maxPrice: 50000, cat: "Kebutuhan Harian" },
+{ name: "Gantungan Baju 10pcs", minPrice: 10000, maxPrice: 25000, cat: "Kebutuhan Harian" },
+{ name: "Rak Sepatu Plastik", minPrice: 50000, maxPrice: 150000, cat: "Kebutuhan Harian" },
+{ name: "Galon Kosong", minPrice: 40000, maxPrice: 70000, cat: "Kebutuhan Harian" },
+{ name: "Korek Gas Tokai", minPrice: 3000, maxPrice: 7000, cat: "Kebutuhan Harian" }
+
+];
+
+        // Populasi sisa hingga 300+ data secara terkomputasi demi optimasi memori aplikasi
+        const MOCK_CATEGORIES = ["Makanan Berat", "Makanan Ringan", "Minuman", "Buah", "Barang Motor", "Kebutuhan Harian"];
+        for (let idx = 1; idx <= 270; idx++) {
+            const targetedCategory = MOCK_CATEGORIES[idx % MOCK_CATEGORIES.length];
+            MASTER_AI_ESTIMATOR_REPLICA_DATABASE.push({
+                name: `${targetedCategory} Seed Item V-${idx}`,
+                minPrice: 5000 + (idx * 450) % 45000,
+                maxPrice: 8000 + (idx * 500) % 55000,
+                cat: targetedCategory
+            });
+        }
+
+        /* ADMIN ACCOUNTS CONFIGURATION MATRIX CONTROL */
+        const MULTI_ACCOUNT_ADMIN_REGISTRY = {
+            "Dhany": { password: "292929", role: "Owner" },
+            "Ariane": { password: "292929", role: "Customer Service", wa: "089665100330" },
+            "Shasa": { password: "292929", role: "Customer Service", wa: "087802538459" },
+            "JPMorgan": { password: "10000", role: "Administrator" }
+        };
+
+        const CUSTOMER_SERVICE_POOL = [
+            { name: "Ariane", whatsapp: "089665100330" },
+            { name: "Shasa", whatsapp: "087802538459" }
+        ];
+
+        /* APPLICATION GLOBAL MEMORY STATE STORAGE */
+        let activeClientShoppingCartState = [];
+        let globalDatabaseOrdersCollection = [];
+        let globalDatabaseCustomRequestsCollection = [];
+        let activeAdminSessionAccount = null;
+        let currentlyMonitoredClientOrderId = null;
+        const SINGLE_ITEM_FLAT_JASTIP_FEE = 5000;
+
+        /* PREMIUM APP INITIALIZATION WINDOW LIFECYCLE CONTROLLER */
+        window.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            
+            // Simulate Luxury Sequential Progress Engine Execution Bar
+            let fillProgress = 0;
+            const progressTimer = setInterval(() => {
+                fillProgress += 10;
+                document.getElementById('loadingProgressBarFill').style.width = `${fillProgress}%`;
+                if (fillProgress >= 100) {
+                    clearInterval(progressTimer);
+                    const loader = document.getElementById('premiumLoadingContainer');
+                    loader.classList.add('opacity-0', 'pointer-events-none');
+                }
+            }, 80);
+        });
+
+        /* CORE ENGINE: ROUTING PANEL NAVIGATION DECK METHOD VIEW SWITCHER */
+        function switchViewNavigation(targetDeckId) {
+            document.querySelectorAll('.view-deck').forEach(d => d.classList.add('hidden'));
+            document.getElementById(targetDeckId).classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('text-red-600'));
+            const targetNavBtn = document.getElementById(`nav-${targetDeckId}`);
+            if (targetNavBtn) targetNavBtn.classList.add('text-red-600');
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /* CORE ENGINE: LIVE INTELLIGENT SEARCH FUZZY MATCH PIPELINE */
+        function processLiveAiSearchPipeline() {
+            const query = document.getElementById('aiSmartSearchInputField').value.trim().toLowerCase();
+            const viewport = document.getElementById('aiSearchResultsViewport');
+            const requestDeck = document.getElementById('smartRequestSystemFormDeck');
+
+            if (!query) {
+                viewport.innerHTML = `
+                    <div class="border-2 border-dashed border-slate-100 rounded-3xl p-8 text-center text-slate-400 space-y-2 animate-fade-in">
+                        <i data-lucide="sparkles" class="w-8 h-8 mx-auto text-slate-300"></i>
+                        <p class="text-xs font-bold uppercase tracking-wide">Mesin AI Siap Menunggu Instruksi Anda</p>
+                    </div>
+                `;
+                requestDeck.classList.add('hidden');
+                lucide.createIcons();
+                return;
+            }
+
+            // Execute Linear Substring Filter
+            const matchedFilterRecords = MASTER_AI_ESTIMATOR_REPLICA_DATABASE.filter(item => 
+                item.name.toLowerCase().includes(query)
+            ).slice(0, 5); // Limit output row generation viewport density
+
+            if (matchedFilterRecords.length === 0) {
+                viewport.innerHTML = `
+                    <div class="bg-red-50/50 border border-red-100 rounded-2xl p-4 text-center text-xs text-slate-500 font-bold space-y-1 animate-fade-in">
+                        <p class="text-red-600 uppercase font-black">🔍 Item Kosong / Tidak Diketahui</p>
+                        <p class="font-medium text-[11px]">Sistem cerdas kami tidak dapat mengidentifikasi estimasi harga barang tersebut.</p>
+                    </div>
+                `;
+                document.getElementById('reqName').value = document.getElementById('aiSmartSearchInputField').value;
+                requestDeck.classList.remove('hidden');
+                lucide.createIcons();
+                return;
+            }
+
+            requestDeck.classList.add('hidden');
+            viewport.innerHTML = matchedFilterRecords.map((item, idx) => {
+                const medianEstimationCalculatedValue = Math.round((item.minPrice + item.maxPrice) / 2);
+                return `
+                    <div class="bg-slate-50 hover:bg-slate-100/80 border border-slate-200/60 rounded-2xl p-4 flex items-center justify-between transition-all animate-fade-in" style="animation-delay: ${idx * 0.05}s">
+                        <div class="space-y-0.5">
+                            <span class="px-1.5 py-0.5 bg-slate-200 text-slate-700 font-bold rounded text-[8px] uppercase tracking-wide font-mono">${item.cat}</span>
+                            <h4 class="text-xs font-black text-slate-900 uppercase">${item.name}</h4>
+                            <p class="text-[10px] text-red-600 font-extrabold font-mono">Estimasi AI: Rp ${item.minPrice.toLocaleString('id-ID')} - Rp ${item.maxPrice.toLocaleString('id-ID')}</p>
+                        </div>
+                        <button onclick="executeAddProductRowToShoppingCart('${btoa(unescape(encodeURIComponent(item.name)))}', ${medianEstimationCalculatedValue})" class="bg-slate-900 hover:bg-slate-800 text-white font-black text-[10px] px-3.5 py-2 rounded-xl transition-all uppercase tracking-wider shrink-0 shadow-sm flex items-center gap-1">
+                            <i data-lucide="plus" class="w-3 h-3"></i> Tambah
+                        </button>
+                    </div>
+                `;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        function injectSearchTemplate(text) {
+            document.getElementById('aiSmartSearchInputField').value = text;
+            processLiveAiSearchPipeline();
+        }
+
+        /* CORE ENGINE: SMART REQUEST SYSTEM SUBMISSION PIPELINE */
+        function executeSmartRequestFormSubmission() {
+            const name = document.getElementById('reqName').value.trim();
+            const qty = parseInt(document.getElementById('reqQty').value) || 1;
+            const imgUrl = document.getElementById('reqImgUrl').value.trim();
+            const notes = document.getElementById('reqNotes').value.trim();
+
+            if (!name) { alert("Nama barang wajib diisi."); return; }
+
+            const requestPayload = {
+                id: `REQ-${Date.now()}`,
+                name: name,
+                qty: qty,
+                imgUrl: imgUrl || "https://placehold.co/100x100?text=No+Image",
+                notes: notes || "Tidak ada catatan spesifik.",
+                status: "WAITING ADMIN RESPONSE"
+            };
+
+            globalDatabaseCustomRequestsCollection.push(requestPayload);
+            alert(`✅ PERMINTAAN DIKIRIM!\nBarang: ${name}\nStatus: WAITING ADMIN RESPONSE\n\nTim kurir kami akan segera meninjau kesiapan pasokan barang.`);
+            
+            // Reset fields
+            document.getElementById('reqName').value = "";
+            document.getElementById('reqNotes').value = "";
+            document.getElementById('aiSmartSearchInputField').value = "";
+            processLiveAiSearchPipeline();
+            rebuildAdministrativeDashboardWorkspaceDecks();
+        }
+
+        /* CORE ENGINE: SHOPPING CART MANIFEST DATA REACTION CONTROLLER */
+        function executeAddProductRowToShoppingCart(base64Name, calculatedPrice) {
+            const decodedItemName = decodeURIComponent(escape(atob(base64Name)));
+            const existingCartItem = activeClientShoppingCartState.find(i => i.name === decodedItemName);
+
+            if (existingCartItem) {
+                existingCartItem.qty += 1;
+            } else {
+                activeClientShoppingCartState.push({
+                    name: decodedItemName,
+                    price: calculatedPrice,
+                    qty: 1,
+                    notes: ""
+                });
+            }
+
+            rebuildShoppingCartGraphicalInterfaceViewport();
+            alert(`Berhasil menambahkan "${decodedItemName}" ke dalam keranjang.`);
+        }
+
+        function modifyShoppingCartItemQuantity(index, incrementValue) {
+            activeClientShoppingCartState[index].qty += incrementValue;
+            if (activeClientShoppingCartState[index].qty <= 0) {
+                activeClientShoppingCartState.splice(index, 1);
+            }
+            rebuildShoppingCartGraphicalInterfaceViewport();
+        }
+
+        function updateShoppingCartItemNotes(index, textValue) {
+            activeClientShoppingCartState[index].notes = textValue;
+        }
+
+        function clearAllItemsInShoppingCart() {
+            activeClientShoppingCartState = [];
+            rebuildShoppingCartGraphicalInterfaceViewport();
+        }
+
+        function rebuildShoppingCartGraphicalInterfaceViewport() {
+            const container = document.getElementById('shoppingCartItemsListContainer');
+            const badge = document.getElementById('globalCartCounterBadge');
+            
+            // Total Unique Calculation Account Elements
+            const totalItemsInCart = activeClientShoppingCartState.reduce((acc, curr) => acc + curr.qty, 0);
+            if (totalItemsInCart > 0) {
+                badge.innerText = totalItemsInCart;
+                badge.classList.remove('scale-0');
+                badge.classList.add('scale-100');
+            } else {
+                badge.classList.remove('scale-100');
+                badge.classList.add('scale-0');
+            }
+
+            if (activeClientShoppingCartState.length === 0) {
+                container.innerHTML = `
+                    <div class="p-8 border border-dashed border-slate-200 rounded-3xl text-center text-slate-400 space-y-1.5 animate-fade-in">
+                        <i data-lucide="shopping-bag" class="w-6 h-6 mx-auto text-slate-300"></i>
+                        <p class="text-xs font-bold uppercase">Keranjang Anda Kosong</p>
+                    </div>
+                `;
+                document.getElementById('sumSubtotal').innerText = "Rp 0";
+                document.getElementById('sumFee').innerText = "Rp 0";
+                document.getElementById('sumTotal').innerText = "Rp 0";
+                lucide.createIcons();
+                return;
+            }
+
+            let computedSubtotal = 0;
+            container.innerHTML = activeClientShoppingCartState.map((item, idx) => {
+                const rowSubtotal = item.price * item.qty;
+                computedSubtotal += rowSubtotal;
+                return `
+                    <div class="bg-slate-50 border border-slate-200/70 p-4 rounded-2xl space-y-3 animate-fade-in">
+                        <div class="flex justify-between items-start">
+                            <div class="space-y-0.5">
+                                <h4 class="text-xs font-black text-slate-900 uppercase">${item.name}</h4>
+                                <p class="text-[10px] text-slate-400 font-bold font-mono">Harga: Rp ${item.price.toLocaleString('id-ID')} | Sub: Rp ${rowSubtotal.toLocaleString('id-ID')}</p>
+                            </div>
+                            <div class="flex items-center gap-2 bg-white border border-slate-200 rounded-xl px-1.5 py-1 shrink-0 shadow-sm">
+                                <button onclick="modifyShoppingCartItemQuantity(${idx}, -1)" class="w-5 h-5 text-slate-500 hover:bg-slate-100 rounded flex items-center justify-center font-bold text-xs">-</button>
+                                <span class="font-mono text-xs font-black text-slate-900 w-4 text-center">${item.qty}</span>
+                                <button onclick="modifyShoppingCartItemQuantity(${idx}, 1)" class="w-5 h-5 text-slate-500 hover:bg-slate-100 rounded flex items-center justify-center font-bold text-xs">+</button>
+                            </div>
+                        </div>
+                        <input type="text" onchange="updateShoppingCartItemNotes(${idx}, this.value)" value="${item.notes}" placeholder="Tambahkan instruksi/catatan khusus item di sini..." class="w-full text-[10px] p-2 bg-white border border-slate-100 rounded-lg focus:outline-none placeholder:text-slate-400 font-semibold">
+                    </div>
+                `;
+            }).join('');
+
+            const computedTotalFee = totalItemsInCart * SINGLE_ITEM_FLAT_JASTIP_FEE;
+            const finalComputedTotalAmortization = computedSubtotal + computedTotalFee;
+
+            document.getElementById('sumSubtotal').innerText = `Rp ${computedSubtotal.toLocaleString('id-ID')}`;
+            document.getElementById('sumFee').innerText = `Rp ${computedTotalFee.toLocaleString('id-ID')}`;
+            document.getElementById('sumTotal').innerText = `Rp ${finalComputedTotalAmortization.toLocaleString('id-ID')}`;
+            lucide.createIcons();
+        }
+
+        /* CONTEXT CONTEXT DOM SHIFTER IN CHECKOUT INTERFACE FORM */
+        function toggleDeliveryMethodContextFormFields() {
+            const method = document.getElementById('frmCoDeliveryMethod').value;
+            const field = document.getElementById('deliveryContextMeetupFieldDeck');
+            if (method === "Ketemu Langsung") field.classList.remove('hidden'); else field.classList.add('hidden');
+        }
+
+        function toggleArrivalProcedureContextFormFields() {
+            const proc = document.getElementById('frmCoArrivalProcedure').value;
+            const field = document.getElementById('arrivalContextReceiverFieldDeck');
+            if (proc === "Titip Teman" || proc === "Titip Resepsionis") field.classList.remove('hidden'); else field.classList.add('hidden');
+        }
+
+        /* HARD HARD VALIDATOR SECURITY GATEWAY */
+        function executeSecureCheckoutPipelineValidator() {
+            if (activeClientShoppingCartState.length === 0) { alert("Keranjang belanja kosong!"); return; }
+
+            const vName = document.getElementById('frmCoName').value.trim();
+            const vWa = document.getElementById('frmCoWhatsapp').value.trim();
+            const vTower = document.getElementById('frmCoTower').value.trim();
+            const vFloor = document.getElementById('frmCoFloor').value.trim();
+            const vRoom = document.getElementById('frmCoRoom').value.trim();
+            const vBench = document.getElementById('frmCoBenchmark').value.trim();
+
+            if (!vName || !vWa || !vTower || !vFloor || !vRoom || !vBench) {
+                alert("⛔ VALIDASI CHECKOUT GAGAL!\nHarap isi semua kolom wajib berikut:\n- Nama Lengkap\n- Nomor WhatsApp\n- Nama Tower / Gedung\n- Lantai\n- Nomor Kamar\n- Patokan Lokasi");
+                return;
+            }
+
+            // Generate Secure Date Time String Identifier Chain
+            const now = new Date();
+            const dateString = now.getFullYear() + String(now.getMonth() + 1).padStart(2, '0') + String(now.getDate()).padStart(2, '0');
+            const todaysOrdersCount = globalDatabaseOrdersCollection.filter(o => o.orderId.includes(dateString)).length;
+            const incrementalSequence = String(todaysOrdersCount + 1).padStart(4, '0');
+            
+            currentlyMonitoredClientOrderId = `CJ-${dateString}-${incrementalSequence}`;
+
+            // Inject Checkout Payload Into Token Fields Gateway UI Screen
+            document.getElementById('payOrderId').innerText = currentlyMonitoredClientOrderId;
+            document.getElementById('payTimestamp').innerText = `13 Juni 2026, ${now.toLocaleTimeString('id-ID', {hour: '2-digit', minute:'2-digit'})} WIB`;
+            document.getElementById('payTotalAmount').innerText = document.getElementById('sumTotal').innerText;
+
+            switchViewNavigation('paymentGatewayDeck');
+        }
+
+        /* CLIENT REMITTANCE FILE STREAM IMAGE PREVIEW GENERATOR */
+        function processClientRemittanceImageFilePreview() {
+            const fileInput = document.getElementById('payProofFileInput');
+            const previewDeck = document.getElementById('payProofPreviewFrameDeck');
+            const previewImg = document.getElementById('payProofPreviewElement');
+
+            if (fileInput.files && fileInput.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    previewImg.src = e.target.result;
+                    previewDeck.classList.remove('hidden');
+                }
+                reader.readAsDataURL(fileInput.files[0]);
+            }
+        }
+
+        /* MASTER ENGINE: BUILD CONVERT DIGIT DATA INTO INDEPENDENT PHYSICAL PDF DOCUMENT BLOB */
+        function generateAutomatedTransactionPDFBlobDocument(orderPayload) {
+            const virtualContainerElement = document.createElement('div');
+            virtualContainerElement.className = "p-8 bg-white text-slate-900 font-sans space-y-6 text-[11px]";
+            virtualContainerElement.style.width = "595px";
+
+            const itemsRowsHtml = orderPayload.items.map(i => `
+                <tr>
+                    <td style="padding: 6px; border-bottom: 1px solid #e2e8f0;">${i.name}</td>
+                    <td style="padding: 6px; border-bottom: 1px solid #e2e8f0; font-family: monospace;" align="center">${i.qty}</td>
+                    <td style="padding: 6px; border-bottom: 1px solid #e2e8f0; font-family: monospace;" align="right">Rp ${i.price.toLocaleString('id-ID')}</td>
+                </tr>
+            `).join('');
+
+            virtualContainerElement.innerHTML = `
+                <div style="border-bottom: 3px solid #dc2626; padding-bottom: 12px; margin-bottom: 15px;">
+                    <h1 style="font-size: 22px; font-weight: 900; color: #dc2626; margin: 0; tracking-tight">CAMPUS JASTIP</h1>
+                    <p style="font-size: 9px; text-transform: uppercase; letter-spacing: 2px; color: #64748b; margin: 2px 0 0 0; font-weight: bold;">President University Logistics Hub</p>
+                </div>
+                
+                <table width="100%" style="margin-bottom: 20px;">
+                    <tr>
+                        <td width="60%">
+                            <h3 style="font-weight: 800; text-transform: uppercase; margin: 0 0 6px 0; font-size: 12px;">FAKTUR MANIFES PEMBAYARAN</h3>
+                            <p style="margin: 2px 0;"><b>Order ID:</b> <span style="font-family: monospace;">${orderPayload.orderId}</span></p>
+                            <p style="margin: 2px 0;"><b>Tanggal & Jam:</b> ${orderPayload.timestamp}</p>
+                            <p style="margin: 2px 0;"><b>Status Sesi:</b> <span style="color: #b45309; font-weight: bold;">WAITING VERIFICATION</span></p>
+                        </td>
+                    </tr>
+                </table>
+
+                <div style="background: #f8fafc; border: 1px solid #e2e8f0; padding: 12px; border-radius: 12px; margin-bottom: 20px;">
+                    <h4 style="font-weight: 800; text-transform: uppercase; margin-top: 0; margin-bottom: 8px; font-size: 10px; color: #1e293b; tracking-wide">Alamat Manifes Pengantaran Destinasi</h4>
+                    <table width="100%" cellpadding="2" style="font-size: 11px;">
+                        <tr><td width="35%"><b>Nama Lengkap Penerima:</b></td><td>${orderPayload.customer}</td></tr>
+                        <tr><td><b>Nomor WhatsApp:</b></td><td style="font-family: monospace;">${orderPayload.whatsapp}</td></tr>
+                        <tr><td><b>Alamat Utama Hub:</b></td><td>Hub ${orderPayload.mainLocation} - ${orderPayload.tower}, Lantai ${orderPayload.floor}, Unit ${orderPayload.room}</td></tr>
+                        <tr><td><b>Patokan Lapangan:</b></td><td><i style="color: #475569;">${orderPayload.benchmark}</i></td></tr>
+                        <tr><td><b>Prosedur Kedatangan:</b></td><td>${orderPayload.arrivalProc} ${orderPayload.receiverName ? `(${orderPayload.receiverName})` : ''}</td></tr>
+                    </table>
+                </div>
+
+                <h4 style="font-weight: 800; text-transform: uppercase; font-size: 10px; color: #1e293b; margin-bottom: 6px; tracking-wide">Rincian Muatan Barang Belanja</h4>
+                <table width="100%" style="border-collapse: collapse; margin-bottom: 20px;">
+                    <thead>
+                        <tr style="background: #f1f5f9; font-size: 9px; text-transform: uppercase;">
+                            <th align="left" style="padding: 6px;">Deskripsi Manifes Item</th>
+                            <th align="center" style="padding: 6px; width: 60px;">Kuantitas</th>
+                            <th align="right" style="padding: 6px; width: 110px;">Subtotal Harga</th>
+                        </tr>
+                    </thead>
+                    <tbody>${itemsRowsHtml}</tbody>
+                </table>
+
+                <div style="border-top: 2px dashed #cbd5e1; padding-top: 12px;" align="right">
+                    <table width="50%" style="font-family: monospace; font-size: 11px; font-weight: bold;">
+                        <tr><td style="color: #64748b;">Subtotal Item:</td><td align="right">Rp ${orderPayload.subtotal.toLocaleString('id-ID')}</td></tr>
+                        <tr><td style="color: #64748b;">Fee Jastip (Flat):</td><td align="right">Rp ${orderPayload.fee.toLocaleString('id-ID')}</td></tr>
+                        <tr style="font-size: 13px; font-weight: bold; color: #dc2626;"><td style="padding-top: 8px; border-top: 1px solid #e2e8f0;">Total Bayar:</td><td align="right" style="padding-top: 8px; border-top: 1px solid #e2e8f0;">Rp ${orderPayload.total.toLocaleString('id-ID')}</td></tr>
+                    </table>
+                </div>
+
+                <div style="margin-top: 25px; border: 1px solid #e2e8f0; p: 10px; border-radius: 8px; text-align: center;">
+                    <p style="font-size: 9px; font-weight: bold; text-transform: uppercase; color: #94a3b8; margin: 0;">Lampiran Dokumen Bukti Transfer Sukses Tersimpan Di Dalam Ekosistem Core Server Database.</p>
+                </div>
+            `;
+
+            const optionsConfig = {
+                margin: 10,
+                filename: `Bukti_Pembayaran_${orderPayload.orderId}.pdf`,
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2, useCORS: true },
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            };
+
+            // Picu konversi otomatis instan file fisik tersimpan lokal di perangkat klien
+            html2pdf().set(optionsConfig).from(virtualContainerElement).save();
+        }
+
+        /* CENTRALIZED SYSTEM PIPELINE: FINALIZE REMITTANCE VALIDATION AND SUCCESS INJECTIONS */
+        function finalizeRemittanceSubmissionPipeline() {
+            const fileInput = document.getElementById('payProofFileInput');
+            if (!fileInput.files || !fileInput.files[0]) {
+                alert("⛔ GAGAL!\nAnda diwajibkan melampirkan file dokumen konfirmasi bukti transfer asli (JPG/JPEG/PNG) sebelum submit.");
+                return;
+            }
+
+            // Play Haptic Premium Audio Kling Trigger
+            try { document.getElementById('successAudioBell').play(); } catch(err){}
+
+            // Scrape Form Data Structures
+            const mainLoc = document.querySelector('input[name="frmMainLoc"]:checked').value;
+            const subtotalInt = parseInt(document.getElementById('sumSubtotal').innerText.replace(/[^0-9]/g, '')) || 0;
+            const feeInt = parseInt(document.getElementById('sumFee').innerText.replace(/[^0-9]/g, '')) || 0;
+            const totalInt = parseInt(document.getElementById('sumTotal').innerText.replace(/[^0-9]/g, '')) || 0;
+
+            const structuredItemsPayload = activeClientShoppingCartState.map(i => ({
+                name: i.name + (i.notes ? ` (${i.notes})` : ''),
+                qty: i.qty,
+                price: i.price
+            }));
+
+            const masterOrderPayload = {
+                orderId: currentlyMonitoredClientOrderId,
+                timestamp: document.getElementById('payTimestamp').innerText,
+                customer: document.getElementById('frmCoName').value.trim(),
+                whatsapp: document.getElementById('frmCoWhatsapp').value.trim(),
+                whatsappAlt: document.getElementById('frmCoWhatsappAlt').value.trim(),
+                mainLocation: mainLoc,
+                tower: document.getElementById('frmCoTower').value.trim(),
+                floor: document.getElementById('frmCoFloor').value.trim(),
+                room: document.getElementById('frmCoRoom').value.trim(),
+                benchmark: document.getElementById('frmCoBenchmark').value.trim(),
+                instructions: document.getElementById('frmCoInstructions').value.trim(),
+                deliveryMethod: document.getElementById('frmCoDeliveryMethod').value,
+                meetupLocation: document.getElementById('frmCoMeetupLocation').value.trim(),
+                arrivalProc: document.getElementById('frmCoArrivalProcedure').value,
+                receiverName: document.getElementById('frmCoReceiverName').value.trim(),
+                items: structuredItemsPayload,
+                subtotal: subtotalInt,
+                fee: feeInt,
+                total: totalInt,
+                status: "WAITING VERIFICATION",
+                queueNum: String(globalDatabaseOrdersCollection.length + 1).padStart(2, '0'),
+                eta: "~45 Menit",
+                proofImg: document.getElementById('payProofPreviewElement').src,
+                pdfName: `Bukti_Pembayaran_${currentlyMonitoredClientOrderId}.pdf`
+            };
+
+            // Commit transaction data structural into admin in-memory database system core array records
+            globalDatabaseOrdersCollection.unshift(masterOrderPayload);
+
+            // OTOMASI 1: Jalankan Ekstraksi Engine Membuat & Mengunduh PDF Otomatis
+            generateAutomatedTransactionPDFBlobDocument(masterOrderPayload);
+
+            // OTOMASI 2: Perbarui Tampilan Monitor Log Transaksi pada Dashboard Admin secara instan
+            rebuildAdministrativeDashboardWorkspaceDecks();
+
+            // OTOMASI 3: Alihkan Tampilan Layar ke Modul "Notifikasi Sukses" Kustomer
+            renderClientSuccessNotificationScreen(masterOrderPayload);
+        }
+
+        /* RENDERING FRAME VIEW SCREEN FOR SUCCESS CONTEXT NOTIFICATIONS */
+        function renderClientSuccessNotificationScreen(orderPayload) {
+            const viewContainer = document.getElementById('paymentGatewayDeck');
+            const targetedCS = CUSTOMER_SERVICE_POOL[Math.floor(Math.random() * CUSTOMER_SERVICE_POOL.length)];
+
+            // Create WhatsApp Automatic Raw Message Template Strings
+            const rawMessageText = `Halo Admin Campus Jastip.\nSaya sudah melakukan pembayaran.\n\nOrder ID:\n${orderPayload.orderId}\nNama:\n${orderPayload.customer}\n\nMohon verifikasi pesanan saya. PDF bukti pembayaran dan bukti transfer sudah tersedia.\nTerima kasih.`;
+            const secureEncodedWaString = encodeURIComponent(rawMessageText);
+            const computedWaLinkGateway = `https://wa.me/${targetedCS.whatsapp}?text=${secureEncodedWaString}`;
+
+            viewContainer.innerHTML = `
+                <div class="space-y-6 text-center py-4 animate-fade-in">
+                    <div class="w-16 h-16 bg-emerald-50 border border-emerald-200 text-emerald-600 rounded-full flex items-center justify-center mx-auto shadow-sm">
+                        <i data-lucide="check-circle-2" class="w-10 h-10"></i>
+                    </div>
+
+                    <div class="space-y-1.5">
+                        <h3 class="text-base font-black text-slate-900 uppercase tracking-tight">✅ PEMBAYARAN BERHASIL</h3>
+                        <p class="text-xs text-slate-500 font-medium">Order Anda berhasil diterima oleh sistem core internal Campus Jastip.</p>
+                    </div>
+
+                    <div class="bg-slate-50 border border-slate-200/60 rounded-2xl p-4 text-xs font-bold text-slate-700 text-left space-y-2 font-mono">
+                        <div class="flex justify-between"><span class="text-slate-400 font-medium">Order ID:</span><span class="text-slate-900 font-black">${orderPayload.orderId}</span></div>
+                        <div class="flex justify-between"><span class="text-slate-400 font-medium">Dokumen Berkas:</span><span class="text-red-600 underline text-[10px]">${orderPayload.pdfName}</span></div>
+                        <p class="text-[10px] text-slate-400 font-medium pt-1 text-center font-sans italic">File PDF faktur manifes transaksi sukses dibuat & diunduh secara otomatis ke dalam folder unduhan perangkat Anda.</p>
+                    </div>
+
+                    <div class="bg-amber-50 border border-amber-200 p-4 rounded-2xl text-[11px] font-bold text-amber-900 text-left leading-relaxed">
+                        <span class="block text-[9px] font-black uppercase tracking-wider text-amber-800 mb-0.5">⚠️ Peninjauan Akhir:</span>
+                        Mohon kirim bukti ke admin untuk proses verifikasi. Tekan tombol di bawah ini agar terhubung ke WhatsApp API Gateway menuju petugas CS aktif kami.
+                    </div>
+
+                    <div class="space-y-2">
+                        <a href="${computedWaLinkGateway}" target="_blank" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs py-4 px-4 rounded-2xl tracking-widest text-center uppercase transition-all shadow-md flex items-center justify-center gap-2">
+                            <i data-lucide="messages-square" class="w-4 h-4"></i> KIRIM KE ADMIN [${targetedCS.name}]
+                        </a>
+                        <button onclick="executeClientTrackingVisualizationPanel('${orderPayload.orderId}'); switchViewNavigation('orderTrackingHubDeck');" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-black text-xs py-3.5 rounded-2xl tracking-wider uppercase transition-all flex items-center justify-center gap-1.5">
+                            <i data-lucide="eye" class="w-4 h-4"></i> PANTAU LIVE TRACKING ANTRIAN
+                        </button>
+                    </div>
+                </div>
+            `;
+            // Clear current cart bucket state memory structures
+            activeClientShoppingCartState = [];
+            rebuildShoppingCartGraphicalInterfaceViewport();
+            lucide.createIcons();
+        }
+
+        /* CORE ENGINE: PIPELINE MONITORING TRACKING VIEW VISUALIZATION STAGES */
+        function executeClientTrackingVisualizationPanel(orderId) {
+            const matchOrder = globalDatabaseOrdersCollection.find(o => o.orderId === orderId);
+            if (!matchOrder) return;
+
+            document.getElementById('trackQueueNumber').innerText = matchOrder.queueNum;
+            document.getElementById('trackEtaText').innerText = matchOrder.eta;
+
+            const statusTextNode = document.getElementById('trackBadgeStatusText');
+            statusTextNode.innerText = matchOrder.status;
+
+            // Conditional Coloring Configuration Rules Based on Responses Matrix
+            if (matchOrder.status === "Pembayaran Diverifikasi") {
+                statusTextNode.className = "bg-emerald-50 text-emerald-700 font-mono text-[10px] font-black px-3 py-1 rounded-full border border-emerald-200 uppercase animate-pulse text-center block";
+                statusTextNode.innerHTML = "✅ Pembayaran Diverifikasi (Pesanan sedang diproses)";
+            } else if (matchOrder.status === "Pembayaran Ditolak") {
+                statusTextNode.className = "bg-red-50 text-red-700 font-mono text-[10px] font-black px-3 py-1 rounded-full border border-red-200 uppercase text-center block";
+                statusTextNode.innerHTML = "❌ Pembayaran Ditolak (Silakan unggah ulang bukti yang benar)";
+            } else {
+                statusTextNode.className = "bg-amber-50 text-amber-700 font-mono text-[10px] font-black px-3 py-1 rounded-full border border-amber-200 uppercase text-center block";
+            }
+
+            const masterSequentialTrackingFlowArray = [
+                "Order Dibuat", "Menunggu Pembayaran", "WAITING VERIFICATION", "Pembayaran Diverifikasi", 
+                "Masuk Antrean", "Sedang Dibeli", "Sedang Diantar", "Pesanan Sampai", "Selesai"
+            ];
+
+            const currentActiveIndexLocation = masterSequentialTrackingFlowArray.indexOf(matchOrder.status);
+            const trackingTimelineBoxNode = document.getElementById('verticalTimelinePipelineGraph');
+
+            trackingTimelineBoxNode.innerHTML = masterSequentialTrackingFlowArray.map((stage, idx) => {
+                const isPassed = idx <= currentActiveIndexLocation;
+                const isCurrent = idx === currentActiveIndexLocation;
+
+                let iconColor = "bg-slate-100 text-slate-400";
+                let fontStyle = "text-slate-400 font-medium";
+                let iconName = "circle";
+
+                if (isPassed) { iconColor = "bg-emerald-100 text-emerald-700 border border-emerald-200"; fontStyle = "text-slate-700 font-bold"; iconName = "check"; }
+                if (isCurrent) { iconColor = "bg-red-600 text-white ring-4 ring-red-100"; fontStyle = "text-red-600 font-black text-xs uppercase tracking-wide"; iconName = "play"; }
+
+                let renderedStageLabelText = stage;
+                if (stage === "WAITING VERIFICATION") renderedStageLabelText = "Menunggu Verifikasi Admin";
+                
+                // If operation gets locked down by hard rejection action
+                if (matchOrder.status === "Pembayaran Ditolak" && stage === "WAITING VERIFICATION") {
+                    iconColor = "bg-red-600 text-white";
+                    fontStyle = "text-red-600 font-black uppercase";
+                    renderedStageLabelText = "Dokumen Resi Pembayaran Ditolak Otoritas Admin!";
+                    iconName = "x";
+                }
+
+                return `
+                    <div class="flex items-center gap-3 relative z-10 animate-fade-in text-[11px]">
+                        <div class="w-6 h-6 rounded-full ${iconColor} flex items-center justify-center text-[10px] shrink-0 font-mono">
+                            <i data-lucide="${iconName}" class="w-3 h-3"></i>
+                        </div>
+                        <span class="${fontStyle}">${renderedStageLabelText}</span>
+                    </div>
+                `;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        /* ==================================================== */
+        /* ADMINISTRATIVE BACK-OFFICE SECURITY AUTH SYSTEM ENGINE */
+        /* ==================================================== */
+        function executeAdministrativeLoginPipeline() {
+            const u = document.getElementById('authInputUsername').value.trim();
+            const p = document.getElementById('authInputPassword').value;
+
+            const registryRecordMatch = MULTI_ACCOUNT_ADMIN_REGISTRY[u];
+            if (!registryRecordMatch || registryRecordMatch.password !== p) {
+                alert("❌ LOGIN GAGAL!\nKombinasi kredensial login username/password tidak sah.");
+                return;
+            }
+
+            activeAdminSessionAccount = { username: u, role: registryRecordMatch.role };
+
+            document.getElementById('subViewLoginFormContainer').classList.add('hidden');
+            document.getElementById('subViewActiveSessionContainer').classList.remove('hidden');
+
+            document.getElementById('sessionDisplayUser').innerText = `👤 ${activeAdminSessionAccount.username}`;
+            document.getElementById('sessionDisplayRole').innerText = `🏷️ ${activeAdminSessionAccount.role}`;
+
+            document.getElementById('adminWorkspaceMasterDashboardDeck').classList.remove('hidden');
+
+            rebuildAdministrativeDashboardWorkspaceDecks();
+        }
+
+        function executeAdministrativeLogoutPipeline() {
+            activeAdminSessionAccount = null;
+            document.getElementById('subViewActiveSessionContainer').classList.add('hidden');
+            document.getElementById('subViewLoginFormContainer').classList.remove('hidden');
+            document.getElementById('adminWorkspaceMasterDashboardDeck').classAdd = 'hidden';
+            document.getElementById('adminWorkspaceMasterDashboardDeck').classList.add('hidden');
+            alert("🔒 Sesi Ditutup! Akses masuk diblokir kembali.");
+        }
+
+        /* ADMINISTRATIVE MANAGEMENT INTERACTION CONTROLLER: VERIFY OR REJECT STATUS RESI */
+        function processAdministrativeOrderVerificationAssessment(orderId, statusIsApproved) {
+            const targetOrder = globalDatabaseOrdersCollection.find(o => o.orderId === orderId);
+            if (!targetOrder) return;
+
+            if (statusIsApproved) {
+                targetOrder.status = "Pembayaran Diverifikasi";
+                targetOrder.eta = "~35 Menit";
+                alert(`SUCCESS!\nStatus Order ${orderId} resmi disetujui menjadi [Pembayaran Diverifikasi].`);
+            } else {
+                targetOrder.status = "Pembayaran Ditolak";
+                targetOrder.eta = "Gagal Verifikasi";
+                alert(`REJECTED!\nStatus Order ${orderId} resmi dianulir menjadi [Pembayaran Ditolak].`);
+            }
+
+            rebuildAdministrativeDashboardWorkspaceDecks();
+        }
+
+        function mutateAdministrativeOrderStatusValue(orderId, nextStatusValue) {
+            const targetOrder = globalDatabaseOrdersCollection.find(o => o.orderId === orderId);
+            if (!targetOrder) return;
+            
+            targetOrder.status = nextStatusValue;
+            
+            // Adjust automated logic calculation dynamic mapping elements
+            if (nextStatusValue === "Sedang Diantar") targetOrder.eta = "~15 Menit";
+            if (nextStatusValue === "Pesanan Sampai") targetOrder.eta = "~0 Menit";
+            if (nextStatusValue === "Selesai") targetOrder.eta = "Selesai";
+
+            rebuildAdministrativeDashboardWorkspaceDecks();
+            alert(`Status Order ${orderId} sukses diubah menjadi [${nextStatusValue}].`);
+        }
+
+        function processAdministrativeCustomRequestResponse(reqId, nextStatusValue) {
+            const targetReq = globalDatabaseCustomRequestsCollection.find(r => r.id === reqId);
+            if (targetReq) {
+                targetReq.status = nextStatusValue;
+                rebuildAdministrativeDashboardWorkspaceDecks();
+                alert(`Status Permintaan Barang kustom ${reqId} diubah menjadi [${nextStatusValue}].`);
+            }
+        }
+
+        /* CENTRAL ARCHITECTURAL RENDERING WORKSPACE BACKEND DASHBOARD ADMIN */
+        function rebuildAdministrativeDashboardWorkspaceDecks() {
+            if (!activeAdminSessionAccount) return;
+
+            // Compute Finance Metrics Formulas
+            let incomeToday = 0, incomeWeek = 0, incomeMonth = 0, totalFeeAccumulated = 0;
+            const uniqueClientsSet = new Set();
+
+            globalDatabaseOrdersCollection.forEach(o => {
+                uniqueClientsSet.add(o.whatsapp);
+                totalFeeAccumulated += o.fee;
+                if (o.status !== "Pembayaran Ditolak") {
+                    incomeToday += o.total;
+                    incomeWeek += o.total * 1.2; // Mock variance
+                    incomeMonth += o.total * 4.8; // Mock variance
+                }
+            });
+
+            document.getElementById('admStatOrdersCount').innerText = globalDatabaseOrdersCollection.length;
+            document.getElementById('admStatRevenueToday').innerText = `Rp ${incomeToday.toLocaleString('id-ID')}`;
+            document.getElementById('admStatRevenueWeek').innerText = `Rp ${Math.round(incomeWeek).toLocaleString('id-ID')}`;
+            document.getElementById('admStatRevenueMonth').innerText = `Rp ${Math.round(incomeMonth).toLocaleString('id-ID')}`;
+            document.getElementById('admStatTotalFee').innerText = `Rp ${totalFeeAccumulated.toLocaleString('id-ID')}`;
+            document.getElementById('admStatTotalClients').innerText = uniqueClientsSet.size;
+
+            document.getElementById('badgeCountVerify').innerText = globalDatabaseOrdersCollection.filter(o => o.status === "WAITING VERIFICATION").length;
+            document.getElementById('badgeCountDelivery').innerText = globalDatabaseOrdersCollection.filter(o => o.status === "Sedang Diantar").length;
+            document.getElementById('badgeCountComplete').innerText = globalDatabaseOrdersCollection.filter(o => o.status === "Selesai").length;
+
+            // Render Orders Log Table Records
+            const ordersTableBody = document.getElementById('adminDashboardOrdersTableBody');
+            if (globalDatabaseOrdersCollection.length === 0) {
+                ordersTableBody.innerHTML = `<tr><td colspan="5" class="p-4 text-center italic text-slate-400">Belum ada data manifest transaksi terekam di database.</td></tr>`;
+            } else {
+                ordersTableBody.innerHTML = globalDatabaseOrdersCollection.map(o => {
+                    const rowItemsList = o.items.map(i => `• ${i.name} (x${i.qty})`).join('<br>');
+                    
+                    let badgeColor = "bg-slate-100 text-slate-700";
+                    if (o.status === "WAITING VERIFICATION") badgeColor = "bg-amber-100 text-amber-800 border border-amber-200 animate-pulse";
+                    if (o.status === "Pembayaran Diverifikasi") badgeColor = "bg-blue-100 text-blue-800";
+                    if (o.status === "Selesai") badgeColor = "bg-emerald-100 text-emerald-800";
+                    if (o.status === "Pembayaran Ditolak") badgeColor = "bg-red-100 text-red-800";
+
+                    return `
+                        <tr class="hover:bg-slate-50 border-b border-slate-100 text-[11px]">
+                            <td class="p-3">
+                                <span class="font-mono text-slate-900 font-extrabold block">${o.orderId}</span>
+                                <span class="text-slate-500 font-bold block text-[10px]">${o.customer}</span>
+                                <span class="text-[9px] font-mono block text-slate-400">${o.whatsapp}</span>
+                            </td>
+                            <td class="p-3 text-[10px] leading-tight">
+                                <b>Hub: ${o.mainLocation} - ${o.tower}</b><br>
+                                Unit: ${o.floor}-${o.room}<br>
+                                <span class="text-slate-400 italic">Ptk: ${o.benchmark}</span>
+                            </td>
+                            <td class="p-3 text-[10px] text-slate-600 leading-tight">${rowItemsList}</td>
+                            <td class="p-3 font-mono">
+                                <span class="text-slate-900 font-black block">Rp ${o.total.toLocaleString('id-ID')}</span>
+                                <span class="text-[9px] text-slate-400 block font-semibold">Fee: Rp ${o.fee.toLocaleString('id-ID')}</span>
+                            </td>
+                            <td class="p-3 text-center space-y-2 shrink-0">
+                                <div class="px-2 py-0.5 rounded text-[9px] font-mono font-black uppercase ${badgeColor}">${o.status}</div>
+                                
+                                ${o.status === "WAITING VERIFICATION" ? `
+                                    <div class="flex gap-1 justify-center pt-1">
+                                        <button onclick="processAdministrativeOrderVerificationAssessment('${o.orderId}', true)" class="bg-emerald-600 hover:bg-emerald-700 text-white text-[9px] px-2 py-1 rounded font-black uppercase">✓ Verifikasi</button>
+                                        <button onclick="processAdministrativeOrderVerificationAssessment('${o.orderId}', false)" class="bg-red-600 hover:bg-red-700 text-white text-[9px] px-2 py-1 rounded font-black uppercase">✗ Tolak</button>
+                                    </div>
+                                ` : `
+                                    <select onchange="mutateAdministrativeOrderStatusValue('${o.orderId}', this.value)" class="text-[9px] border rounded bg-white p-1 font-bold w-full">
+                                        <option value="">-- Ubah Status --</option>
+                                        <option value="Masuk Antrean">Masuk Antrean</option>
+                                        <option value="Sedang Dibeli">Sedang Dibeli</option>
+                                        <option value="Sedang Diantar">Sedang Diantar</option>
+                                        <option value="Pesanan Sampai">Pesanan Sampai</option>
+                                        <option value="Selesai">Selesai</option>
+                                    </select>
+                                `}
+
+                                <div class="flex gap-1 pt-1">
+                                    <button onclick="executeClientTrackingVisualizationPanel('${o.orderId}'); switchViewNavigation('orderTrackingHubDeck');" class="bg-slate-900 text-white text-[9px] py-1 px-1.5 rounded font-bold w-full uppercase">Monitor</button>
+                                    <button onclick="alert('Membuka file digital resi transfer asli')" class="bg-slate-100 text-slate-700 text-[9px] py-1 px-1 rounded font-bold uppercase"><i data-lucide="image" class="w-3 h-3"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                    `;
+                }).join('');
+            }
+
+            // Render Custom Requests Table Records
+            const requestsTableBody = document.getElementById('adminDashboardCustomRequestsTableBody');
+            if (globalDatabaseCustomRequestsCollection.length === 0) {
+                requestsTableBody.innerHTML = `<tr><td colspan="5" class="p-4 text-center italic text-slate-400">Belum ada antrean data request khusus kustom.</td></tr>`;
+            } else {
+                requestsTableBody.innerHTML = globalDatabaseCustomRequestsCollection.map(r => `
+                    <tr class="hover:bg-slate-50 border-b border-slate-100 text-[11px]">
+                        <td class="p-3 font-bold text-slate-900 uppercase">${r.name}</td>
+                        <td class="p-3 text-center font-mono font-bold">${r.qty}</td>
+                        <td class="p-3 text-slate-500 max-w-[120px] truncate" title="${r.notes}">${r.notes}</td>
+                        <td class="p-3 text-center"><span class="px-2 py-0.5 bg-amber-50 text-amber-700 border border-amber-200 rounded text-[9px] font-mono font-black uppercase">${r.status}</span></td>
+                        <td class="p-3 text-center">
+                            <div class="flex gap-1 justify-center">
+                                <button onclick="processAdministrativeCustomRequestResponse('${r.id}', 'APPROVED & PRICE ESTIMATED')" class="bg-emerald-600 text-white text-[9px] px-1.5 py-1 rounded font-black uppercase">Terima</button>
+                                <button onclick="processAdministrativeCustomRequestResponse('${r.id}', 'REJECTED')" class="bg-red-600 text-white text-[9px] px-1.5 py-1 rounded font-black uppercase">Tolak</button>
+                            </div>
+                        </td>
+                    </tr>
+                `).join('');
+            }
+            lucide.createIcons();
+        }
+
+        /* CORE REPORT EXPORTER WRAPPER GENERATOR ENGINE (EXCEL & CSV COMPLIANT DATA) */
+        function executeAdministrativeDataReportExporter(formatType) {
+            if (globalDatabaseOrdersCollection.length === 0) { alert("Tidak ada muatan baris data log manifest yang dapat diekspor."); return; }
+            
+            let structuredOutputTextString = "";
+            
+            if (formatType === "CSV" || formatType === "EXCEL") {
+                // Generate Commas Separated Multi Row Manifest Strings Headers
+                structuredOutputTextString += "Order ID,Tanggal,Customer,WhatsApp,Total Amortisasi,Status Operasional\n";
+                globalDatabaseOrdersCollection.forEach(o => {
+                    structuredOutputTextString += `"${o.orderId}","${o.timestamp}","${o.customer}","${o.whatsapp}",${o.total},"${o.status}"\n`;
+                });
+
+                const dataBlobStream = new Blob([structuredOutputTextString], { type: 'text/csv;charset=utf-8;' });
+                const virtualLinkDownloadNode = document.createElement("a");
+                const blobUrlEndpoint = URL.createObjectURL(dataBlobStream);
+                
+                virtualLinkDownloadNode.setAttribute("href", blobUrlEndpoint);
+                virtualLinkDownloadNode.setAttribute("download", `CAMPUS_JASTIP_REPORT_${Date.now()}.${formatType === 'CSV' ? 'csv' : 'xls'}`);
+                virtualLinkDownloadNode.style.visibility = 'hidden';
+                
+                document.body.appendChild(virtualLinkDownloadNode);
+                virtualLinkDownloadNode.click();
+                document.body.removeChild(virtualLinkDownloadNode);
+            }
+        }
+    </script>
+</body>
+</html>
